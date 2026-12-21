@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+:root { --ink:#ece3cf; --muted:#a39780; --gold:#d6a84a; --gold2:#f1c86a; --red:#d2412f; --acc:#d6a84a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0b0a08; color:var(--ink); font-family:Inter, sans-serif; }
+.bg { position:absolute; inset:-80px; background:
+  radial-gradient(ellipse 60% 36% at 50% 36%, color-mix(in srgb, var(--acc) 26%, transparent), transparent 70%),
+  radial-gradient(ellipse 80% 50% at 50% 110%, rgba(150,30,20,.22), transparent 70%), #0b0a08; }
+.blinds { position:absolute; inset:0; background:repeating-linear-gradient(-28deg, rgba(0,0,0,0) 0 70px, rgba(0,0,0,.22) 70px 120px); }
+.grain { position:absolute; inset:0; opacity:.16; }
+.vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 65% at 50% 45%, transparent 55%, rgba(0,0,0,.85)); }
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 100px; text-align:center; opacity:0; }
+.tagline { font:700 30px 'Special Elite'; letter-spacing:6px; color:var(--acc); text-transform:uppercase; border:3px solid var(--acc); border-radius:8px; padding:12px 24px; transform:rotate(-3deg); }
+.hook { font:900 104px/1.08 'Playfair Display'; margin-top:70px; }
+.hook em { font-style:normal; color:var(--red); text-shadow:0 0 50px rgba(210,65,47,.5); }
+svg.emb { width:420px; height:420px; overflow:visible; filter:drop-shadow(0 0 26px color-mix(in srgb, var(--acc) 55%, transparent)); }
+svg.emb * { fill:none; stroke:var(--acc); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.num { font:700 30px 'Special Elite'; letter-spacing:8px; color:var(--muted); margin-top:40px; }
+.title { font:900 112px/1.02 'Playfair Display'; margin-top:18px; }
+.paper { width:860px; background:#efe6cf; color:#2b2418; border-radius:8px; padding:40px 46px; box-shadow:0 18px 50px rgba(0,0,0,.65); font:40px/1.45 'Special Elite', monospace; text-align:left; transform:rotate(-1.2deg); }
+.paper h4 { font:700 24px Inter; letter-spacing:5px; color:#8a2a1e; margin-bottom:16px; }
+.who { font:900 120px/1.05 'Playfair Display'; }
+.who2 { font:800 58px/1.2 Inter; color:var(--gold2); margin-top:50px; }
+.big { font:700 104px/1 'Special Elite'; letter-spacing:12px; color:var(--gold2); text-shadow:0 0 40px rgba(241,200,106,.55); }
+.rule { width:520px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:40px auto; }
+.small { font:600 34px/1.35 Inter; color:var(--muted); }
+.price { margin-top:56px; border:3px solid var(--gold); border-radius:30px; padding:32px 44px; }
+.price .p { font:800 60px Inter; } .price .p b { color:var(--gold2); }
+.price .s { font:600 34px Inter; color:var(--muted); margin-top:12px; }
+.cta { margin-top:64px; font:800 50px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:26px; padding:34px 64px; box-shadow:0 18px 60px rgba(214,168,74,.35); }
+.pay { margin-top:32px; font:600 32px Inter; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="blinds"></div>
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<section class="scene" id="s1"><div class="tagline" id="tag"></div><div class="hook" id="hook"></div></section>
+<section class="scene" id="s2"><svg class="emb" id="emb" viewBox="0 0 200 200"></svg><div class="num" id="num"></div><div class="title" id="title"></div></section>
+<section class="scene" id="s3"><div class="paper" id="paper"><h4 id="ph"></h4><div id="teaser"></div></div></section>
+<section class="scene" id="s4"><div class="who" id="who"></div><div class="who2" id="who2"></div></section>
+<section class="scene" id="s5">
+  <div class="big" id="logo">VELVET<br>ALIBI</div><div class="rule" id="rule"></div>
+  <div class="small" id="sub"></div>
+  <div class="price" id="price"><div class="p" id="pp"></div><div class="s" id="ps"></div></div>
+  <div class="cta" id="cta"></div><div class="pay" id="pay"></div>
+</section>
+<div class="vig"></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') === 'sr' ? 'sr' : 'en';
+const id = q.get('case') || 'bank';
+const EMB = {
+  bank: '<circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="16"/><path d="M100 84 V44 M100 116 V156 M84 100 H44 M116 100 H156 M89 89 L62 62 M111 111 L138 138 M111 89 L138 62 M89 111 L62 138"/><path d="M188 70 v60"/>',
+  museum: '<rect x="18" y="30" width="164" height="140" rx="6"/><rect x="38" y="50" width="124" height="100"/><path d="M18 30 l20 20 M182 30 l-20 20 M18 170 l20 -20 M182 170 l-20 -20"/><path d="M60 128 l26 -30 l18 18 l14 -14 l24 26" stroke-dasharray="6 10"/>',
+  jewelry: '<path d="M30 78 L62 32 H138 L170 78 L100 172 Z"/><path d="M30 78 H170 M62 32 L80 78 L100 172 L120 78 L138 32 M80 78 L100 32 L120 78"/>',
+  casino: '<circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="56"/><path d="M100 14 v24 M100 162 v24 M14 100 h24 M162 100 h24 M39 39 l17 17 M144 144 l17 17 M161 39 l-17 17 M56 144 l-17 17"/><path d="M84 92 q16 -26 32 0 q-16 26 -32 0z"/>',
+  train: '<rect x="20" y="52" width="160" height="96" rx="14"/><rect x="38" y="70" width="30" height="30" rx="4"/><rect x="85" y="70" width="30" height="30" rx="4"/><rect x="132" y="70" width="30" height="30" rx="4"/><path d="M20 118 H180"/><circle cx="56" cy="162" r="14"/><circle cx="144" cy="162" r="14"/><path d="M6 180 H194"/>',
+  wedding: '<path d="M56 30 H144 V62 C144 104 122 124 100 124 C78 124 56 104 56 62 Z"/><path d="M56 44 C24 44 24 92 66 96 M144 44 C176 44 176 92 134 96"/><path d="M100 124 V150 M70 172 H130 L122 150 H78 Z"/>',
+};
+const C = {
+  bank:    { n: 1, acc: '#d6a84a', en: ['Bank vault robbery', 'A kilo of gold.<br>Four minutes.<br><em>Empty vault.</em>', 'The Centennial Gold', 'A bank\'s 100th birthday party. A kilogram of gold on a velvet pedestal. One toast, four minutes, and an empty vault.'],
+             sr: ['Pljačka trezora', 'Kilogram zlata.<br>Četiri minuta.<br><em>Prazan trezor.</em>', 'Stogodišnje zlato', 'Proslava 100. rođendana banke. Kilogram zlata na postolju od somota. Jedna zdravica, četiri minuta i prazan trezor.'] },
+  museum:  { n: 2, acc: '#c9a27a', en: ['Museum painting heist', 'The frame<br>is still there.<br><em>The painting isn\'t.</em>', 'The Midnight Masterpiece', 'Museum Night, a famous painting, and a frame that is suddenly very, very empty.'],
+             sr: ['Krađa iz muzeja', 'Ram je<br>još tu.<br><em>Slike nema.</em>', 'Ponoćno remek-delo', 'Noć muzeja, čuvena slika i ram koji je odjednom veoma, veoma prazan.'] },
+  jewelry: { n: 3, acc: '#8fc4e0', en: ['Jewellery store theft', '41 diamonds gone.<br><em>Nobody left<br>the shop.</em>', 'Diamonds at Closing Time', 'A private evening at a jewellery house. Forty-one diamonds on a velvet bust – and nobody has left the shop all night.'],
+             sr: ['Krađa u zlatari', 'Nestao je<br>41 dijamant.<br><em>Niko nije izašao.</em>', 'Dijamanti pred zatvaranje', 'Privatno veče u zlatari. Četrdeset jedan dijamant na somotskoj bisti – a celo veče niko nije izašao iz radnje.'] },
+  casino:  { n: 4, acc: '#5fbf8a', en: ['Casino chip theft', 'A tray of gold chips.<br><em>A dealer who<br>never blinked.</em>', 'The Last Chip', 'A high-roller tournament, a tray of gold chips, and a dealer who swears she never blinked.'],
+             sr: ['Krađa u kazinu', 'Poslužavnik<br>zlatnih žetona.<br><em>Krupijerka nije<br>ni trepnula.</em>', 'Poslednji žeton', 'Turnir velikih igrača, poslužavnik zlatnih žetona i krupijerka koja se kune da nije trepnula.'] },
+  train:   { n: 5, acc: '#b48ad8', en: ['Luxury train robbery', 'Six passengers.<br>A locked safe.<br><em>Everyone was<br>“asleep”.</em>', 'Night Train to Vienna', 'A sleeper train, a locked safe in the dining car, and six passengers who all “slept like babies”.'],
+             sr: ['Pljačka u vozu', 'Šest putnika.<br>Zaključan sef.<br><em>Svi su „spavali”.</em>', 'Noćni voz za Beč', 'Spavaća kola, zaključan sef u vagon-restoranu i šest putnika koji su svi „spavali kao bebe”.'] },
+  wedding: { n: 6, acc: '#e3a6b4', en: ['Stolen wedding trophy', 'First dance.<br>Cake.<br><em>The cup is gone.</em>', 'The Missing Wedding Cup', 'The family\'s silver cup goes missing between the first dance and the cake. The best man has questions.'],
+             sr: ['Krađa na svadbi', 'Prvi ples.<br>Torta.<br><em>Pehara nema.</em>', 'Nestali svadbeni pehar', 'Porodični srebrni pehar nestaje između prvog plesa i torte. Kum ima pitanja.'] },
+}[id];
+const L = {
+  en: { num: 'CASE #0', ph: 'CASE FILE', who: 'One of you<br>did it.', who2: 'Can your friends<br>find out who?', sub: '4–6 players · one evening<br>play on phones or print it', pp: '<b>7 €</b> this case', ps: 'or all 6 cases · 29 €', cta: 'Link in bio →', pay: 'Apple Pay · Google Pay · card' },
+  sr: { num: 'SLUČAJ #0', ph: 'DOSIJE', who: 'Jedno od vas<br>je to uradilo.', who2: 'Da li će društvo<br>otkriti ko?', sub: '4–6 igrača · jedno veče<br>igra se na telefonu ili odštampano', pp: '<b>7 €</b> ovaj slučaj', ps: 'ili svih 6 slučajeva · 29 €', cta: 'Link u biografiji →', pay: 'Apple Pay · Google Pay · kartica' },
+}[lang];
+const c = C[lang];
+document.documentElement.style.setProperty('--acc', C.acc);
+const $ = k => document.getElementById(k);
+$('tag').innerHTML = c[0]; $('hook').innerHTML = c[1]; $('title').innerHTML = c[2]; $('teaser').innerHTML = c[3];
+$('num').textContent = L.num + C.n; $('ph').textContent = L.ph + ' · #0' + C.n;
+for (const k of ['who', 'who2', 'sub', 'pp', 'ps', 'cta', 'pay']) $(k).innerHTML = L[k];
+$('emb').innerHTML = EMB[id];
+$('emb').querySelectorAll('*').forEach(e => e.setAttribute('pathLength', '1'));
+
+const TOTAL = 14; window.TOTAL = TOTAL;
+const ms = s => s * 1000;
+const anim = (el, kf, start, dur, easing = 'cubic-bezier(.2,.8,.2,1)') => (typeof el === 'string' ? $(el) : el).animate(kf, { delay: ms(start), duration: ms(dur), fill: 'both', easing });
+const span = (k, a, b, f = .3) => $(k).animate([
+  { opacity: 0, offset: 0 }, { opacity: 0, offset: a / TOTAL }, { opacity: 1, offset: (a + f) / TOTAL },
+  { opacity: 1, offset: (b - f) / TOTAL }, { opacity: b >= TOTAL ? 1 : 0, offset: Math.min(1, b / TOTAL) }, { opacity: b >= TOTAL ? 1 : 0, offset: 1 },
+], { duration: ms(TOTAL), fill: 'both' });
+const pop = (el, start, from = 'translateY(60px) scale(.96)', dur = .5) => anim(el, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], start, dur);
+const slam = (el, start, rot = '0deg') => anim(el, [
+  { opacity: 0, transform: `scale(1.9) rotate(${rot})` }, { opacity: 1, transform: `scale(.94) rotate(${rot})`, offset: .7 }, { opacity: 1, transform: `scale(1) rotate(${rot})` }], start, .35, 'ease-out');
+
+$('bg').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }], { duration: ms(TOTAL), fill: 'both' });
+
+// 1 hook 0–3.2
+span('s1', 0, 3.2, .15);
+slam('tag', .15, '-3deg');
+pop('hook', .6, 'translateY(40px)', .6);
+// 2 emblem + title 3.2–6.2
+span('s2', 3.2, 6.2);
+$('emb').querySelectorAll('*').forEach((e, i) => { e.style.strokeDasharray = 1; anim(e, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 3.3 + i * .08, 1.1, 'ease-in-out'); });
+pop('num', 4.1, 'translateY(20px)', .4);
+pop('title', 4.4, 'translateY(40px) scale(.95)', .6);
+// 3 teaser 6.2–9.9
+span('s3', 6.2, 9.9);
+anim('paper', [{ opacity: 0, transform: 'translateY(-300px) rotate(-10deg)' }, { opacity: 1, transform: 'rotate(-1.2deg)' }], 6.3, .55);
+// 4 who 9.2–10.9
+span('s4', 9.9, 11.6, .2);
+slam('who', 10.0);
+pop('who2', 10.6, 'translateY(30px)', .4);
+// 5 end 10.9–13
+span('s5', 11.6, TOTAL, .25);
+anim('logo', [{ opacity: 0, letterSpacing: '36px', filter: 'blur(12px)' }, { opacity: 1, letterSpacing: '12px', filter: 'blur(0)' }], 11.65, .7);
+anim('rule', [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 12.0, .4);
+pop('sub', 12.1, 'translateY(20px)', .35);
+pop('price', 12.4, 'translateY(40px)', .4);
+pop('cta', 12.7, 'scale(.6)', .4);
+pop('pay', 13.0, 'translateY(16px)', .3);
+
+const all = document.getAnimations(); all.forEach(a => a.pause());
+window.seek = t => { const v = ms(t); for (const a of all) a.currentTime = v; };
+window.seek(0);
+</script>
+</body>
+</html>

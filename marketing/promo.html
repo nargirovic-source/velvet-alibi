@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+:root { --ink:#ece3cf; --muted:#a39780; --gold:#d6a84a; --gold2:#f1c86a; --red:#d2412f; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0b0a08; color:var(--ink); font-family:Inter, sans-serif; }
+.bg { position:absolute; inset:-80px; background:
+  radial-gradient(ellipse 60% 38% at 50% 34%, rgba(214,168,74,.20), transparent 70%),
+  radial-gradient(ellipse 80% 50% at 50% 110%, rgba(150,30,20,.22), transparent 70%),
+  #0b0a08; }
+.blinds { position:absolute; inset:0; background:repeating-linear-gradient(-28deg, rgba(0,0,0,0) 0 70px, rgba(0,0,0,.22) 70px 120px); mix-blend-mode:multiply; }
+.grain { position:absolute; inset:0; opacity:.16; pointer-events:none; }
+.vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 65% at 50% 45%, transparent 55%, rgba(0,0,0,.85)); pointer-events:none; }
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 100px; text-align:center; opacity:0; }
+.type { font-family:'Special Elite', monospace; }
+.serif { font-family:'Playfair Display', serif; }
+.cap { font:800 62px/1.15 Inter; letter-spacing:-1px; }
+.cap em { font-style:normal; color:var(--gold2); }
+.small { font:600 34px/1.3 Inter; color:var(--muted); }
+
+/* s1 */
+#s1 .a { font-size:66px; line-height:1.25; color:var(--ink); }
+#s1 .b { font:900 190px/1 'Playfair Display'; color:var(--red); text-shadow:0 0 60px rgba(210,65,47,.55); margin-top:40px; }
+#s1 .eye { width:180px; height:2px; background:var(--gold); margin:60px auto 0; }
+
+/* s2 phone */
+.phone { width:560px; height:1000px; border-radius:72px; background:#14110d; border:14px solid #2a241b; box-shadow:0 40px 120px rgba(0,0,0,.8), 0 0 0 2px #4a3f2e; position:relative; margin:50px 0 40px; overflow:hidden; padding:70px 40px; text-align:left; }
+.phone .notch { position:absolute; top:18px; left:50%; width:150px; height:34px; margin-left:-75px; background:#000; border-radius:20px; }
+.phone .logo { font:700 26px 'Special Elite'; letter-spacing:6px; color:var(--gold2); text-align:center; }
+.phone .lbl { font:700 22px Inter; letter-spacing:4px; color:var(--muted); margin-top:60px; text-transform:uppercase; }
+.phone .role { margin-top:22px; border:2px solid #3a3226; border-radius:24px; padding:40px 30px; background:#1d1913; height:520px; position:relative; }
+.phone .q { font:900 200px/1 'Playfair Display'; color:var(--gold); text-align:center; }
+.phone .ln { height:22px; border-radius:11px; background:#3a3226; margin:26px 0 0; filter:blur(2px); }
+.stamp { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-14deg); border:8px solid var(--red); color:var(--red); font:700 44px 'Special Elite'; letter-spacing:2px; padding:10px 22px; border-radius:10px; white-space:nowrap; background:rgba(20,17,13,.55); }
+.phone .tap { margin-top:40px; text-align:center; font:800 28px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:20px; padding:24px; }
+
+/* s3 papers */
+.papers { position:relative; width:880px; height:1060px; margin-top:40px; }
+.paper { position:absolute; left:40px; width:800px; background:#efe6cf; color:#2b2418; border-radius:8px; padding:34px 40px; box-shadow:0 18px 50px rgba(0,0,0,.65); font-family:'Special Elite', monospace; font-size:38px; line-height:1.4; text-align:left; }
+.paper h4 { font:700 24px Inter; letter-spacing:5px; color:#8a2a1e; margin-bottom:14px; }
+.paper .row { display:flex; justify-content:space-between; }
+.p1 { top:0; } .p2 { top:340px; } .p3 { top:690px; }
+.photo { display:flex; gap:28px; align-items:center; }
+.photo .img { width:220px; height:150px; flex:none; background:linear-gradient(160deg,#5b5244,#2c271f); border:10px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.4); position:relative; }
+.photo .img::after { content:''; position:absolute; left:30px; right:30px; bottom:20px; height:70px; border:3px solid rgba(255,255,255,.35); border-bottom:0; }
+.circle { position:absolute; left:-14px; top:40px; width:716px; height:204px; overflow:visible; }
+.liar { position:absolute; right:40px; top:18px; font:700 54px 'Special Elite'; color:var(--red); transform:rotate(8deg); }
+
+/* s4 grid */
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; width:900px; margin-top:60px; }
+.case { background:#1d1913; border:2px solid #3a3226; border-radius:22px; padding:30px 28px; text-align:left; height:230px; position:relative; overflow:hidden; }
+.case .n { font:700 22px 'Special Elite'; color:var(--gold); letter-spacing:3px; }
+.case .t { font:700 40px/1.1 'Playfair Display'; margin-top:12px; }
+.case .g { font:600 22px Inter; color:var(--muted); margin-top:12px; }
+.case::after { content:''; position:absolute; right:-40px; top:-40px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle, rgba(214,168,74,.25), transparent 70%); }
+
+/* s5 */
+.w { font:900 140px/1.05 'Playfair Display'; margin:14px 0; }
+.w.last { color:var(--red); text-shadow:0 0 50px rgba(210,65,47,.5); font-size:118px; }
+
+/* s6 */
+.big { font:700 112px/1 'Special Elite'; letter-spacing:14px; color:var(--gold2); text-shadow:0 0 40px rgba(241,200,106,.55); }
+.rule { width:520px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:44px auto; }
+.price { margin-top:60px; border:3px solid var(--gold); border-radius:30px; padding:34px 44px; }
+.price .p { font:800 60px Inter; }
+.price .p b { color:var(--gold2); }
+.price .s { font:600 34px Inter; color:var(--muted); margin-top:12px; }
+.cta { margin-top:70px; font:800 50px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:26px; padding:34px 64px; box-shadow:0 18px 60px rgba(214,168,74,.35); }
+.pay { margin-top:34px; font:600 32px Inter; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="blinds"></div>
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<section class="scene" id="s1">
+  <div class="a type" id="s1a"></div>
+  <div class="b" id="s1b"></div>
+  <div class="eye" id="s1e"></div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="cap" id="s2cap"></div>
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+    <div class="logo">VELVET ALIBI</div>
+    <div class="lbl" id="s2lbl"></div>
+    <div class="role">
+      <div class="q">?</div>
+      <div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:60%"></div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="tap" id="s2tap"></div>
+  </div>
+  <div class="small" id="s2sub"></div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="cap" id="s3cap"></div>
+  <div class="papers">
+    <div class="paper p1" id="p1" style="transform:rotate(-2deg)">
+      <h4 id="p1h"></h4>
+      <div class="row"><span>22:41</span><span id="p1a"></span></div>
+      <div class="row"><span>22:47</span><span id="p1b"></span></div>
+    </div>
+    <div class="paper p2" id="p2" style="transform:rotate(1.6deg)">
+      <h4 id="p2h"></h4>
+      <div class="photo"><div class="img"></div><div id="p2t"></div></div>
+    </div>
+    <div class="paper p3" id="p3" style="transform:rotate(-1deg)">
+      <h4 id="p3h"></h4>
+      <div id="p3t"></div>
+      <svg class="circle" viewBox="0 0 860 260" preserveAspectRatio="none"><path id="ring" d="M120 40 C 380 -10, 820 10, 830 120 C 840 230, 380 260, 120 230 C -10 210, -10 60, 160 30" fill="none" stroke="#d2412f" stroke-width="9" stroke-linecap="round"/></svg>
+      <div class="liar" id="liar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="cap" id="s4cap"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="w" id="w1"></div>
+  <div class="w" id="w2"></div>
+  <div class="w last" id="w3"></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="big" id="logo">VELVET<br>ALIBI</div>
+  <div class="rule" id="rule"></div>
+  <div class="small" id="s6sub"></div>
+  <div class="price" id="price"><div class="p" id="pp"></div><div class="s" id="ps"></div></div>
+  <div class="cta" id="cta"></div>
+  <div class="pay" id="pay"></div>
+</section>
+
+<div class="vig"></div>
+
+<script>
+const lang = new URLSearchParams(location.search).get('lang') === 'sr' ? 'sr' : 'en';
+const T = {
+  en: {
+    s1a: 'Tonight, one of<br>your friends', s1b: 'is a thief.',
+    s2cap: 'Everyone gets a<br><em>secret role</em>', s2lbl: 'Your secret role', stamp: 'TOP SECRET', s2tap: 'Tap to reveal', s2sub: '…on their own phone.',
+    s3cap: 'Share the clues.<br><em>Find the lie.</em>',
+    p1h: 'DOOR LOG', p1a: 'BACK DOOR · OPEN', p1b: 'BACK DOOR · CLOSED',
+    p2h: 'PHOTO · 22:44', p2t: 'Hallway empty.<br>Display case still full.',
+    p3h: 'STATEMENT', p3t: '“I never left the bar.<br>Ask anyone.”', liar: 'LIE?',
+    s4cap: '<em>6</em> heist mysteries',
+    w1: 'Question.', w2: 'Vote.', w3: 'Unmask the thief.',
+    s6sub: '4–6 players · one evening<br>play on phones or print it',
+    pp: '<b>7 €</b> per case', ps: 'all 6 cases · 29 €',
+    cta: 'Link in bio →', pay: 'Apple Pay · Google Pay · card',
+    cases: [['The Centennial Gold','Bank vault robbery'],['The Midnight Masterpiece','Museum painting heist'],['Diamonds at Closing Time','Jewellery store theft'],['The Last Chip','Casino chip theft'],['Night Train to Vienna','Luxury train robbery'],['The Missing Wedding Cup','Stolen trophy at a wedding']],
+  },
+  sr: {
+    s1a: 'Večeras je jedan<br>od tvojih prijatelja', s1b: 'lopov.',
+    s2cap: 'Svako dobija<br><em>tajnu ulogu</em>', s2lbl: 'Tvoja tajna uloga', stamp: 'POVERLJIVO', s2tap: 'Tapni da otkriješ', s2sub: '…na svom telefonu.',
+    s3cap: 'Podelite tragove.<br><em>Nađite laž.</em>',
+    p1h: 'DNEVNIK VRATA', p1a: 'ZADNJA VRATA · OTVORENA', p1b: 'ZADNJA VRATA · ZATVORENA',
+    p2h: 'FOTOGRAFIJA · 22:44', p2t: 'Hodnik prazan.<br>Vitrina još puna.',
+    p3h: 'IZJAVA', p3t: '„Nisam se mrdao od šanka.<br>Pitajte bilo koga.”', liar: 'LAŽ?',
+    s4cap: '<em>6</em> misterija pljački',
+    w1: 'Ispitujte.', w2: 'Glasajte.', w3: 'Raskrinkajte lopova.',
+    s6sub: '4–6 igrača · jedno veče<br>igra se na telefonu ili odštampano',
+    pp: '<b>7 €</b> po slučaju', ps: 'svih 6 slučajeva · 29 €',
+    cta: 'Link u biografiji →', pay: 'Apple Pay · Google Pay · kartica',
+    cases: [['Stogodišnje zlato','Pljačka bankarskog trezora'],['Ponoćno remek-delo','Krađa slike iz muzeja'],['Dijamanti pred zatvaranje','Krađa u zlatari'],['Poslednji žeton','Krađa žetona u kazinu'],['Noćni voz za Beč','Pljačka u luksuznom vozu'],['Nestali svadbeni pehar','Ukraden pehar na svadbi']],
+  },
+}[lang];
+for (const k in T) { const el = document.getElementById(k); if (el && typeof T[k] === 'string') el.innerHTML = T[k]; }
+document.getElementById('grid').innerHTML = T.cases.map((c, i) => `<div class="case" id="c${i}"><div class="n">CASE #0${i + 1}</div><div class="t">${c[0]}</div><div class="g">${c[1]}</div></div>`).join('');
+if (lang === 'sr') document.querySelectorAll('.case .n').forEach((n, i) => n.textContent = 'SLUČAJ #0' + (i + 1));
+
+const TOTAL = 23;
+window.TOTAL = TOTAL;
+const $ = id => document.getElementById(id);
+const ms = s => s * 1000;
+const anim = (el, kf, start, dur, easing = 'cubic-bezier(.2,.8,.2,1)') => (typeof el === 'string' ? $(el) : el).animate(kf, { delay: ms(start), duration: ms(dur), fill: 'both', easing });
+// whole-timeline visibility window for a scene (single animation -> no fill conflicts)
+const span = (id, a, b, f = .3) => $(id).animate([
+  { opacity: 0, offset: 0 }, { opacity: 0, offset: a / TOTAL }, { opacity: 1, offset: (a + f) / TOTAL },
+  { opacity: 1, offset: Math.max((a + f) / TOTAL, (b - f) / TOTAL) }, { opacity: b >= TOTAL ? 1 : 0, offset: Math.min(1, b / TOTAL) }, { opacity: b >= TOTAL ? 1 : 0, offset: 1 },
+], { duration: ms(TOTAL), fill: 'both' });
+const pop = (el, start, from = 'translateY(60px) scale(.96)', dur = .5) => anim(el, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], start, dur);
+const slam = (el, start, rot = '0deg', pre = '') => anim(el, [
+  { opacity: 0, transform: `${pre} scale(1.9) rotate(${rot})` }, { opacity: 1, transform: `${pre} scale(.94) rotate(${rot})`, offset: .7 }, { opacity: 1, transform: `${pre} scale(1) rotate(${rot})` }], start, .35, 'ease-out');
+const typeOn = (el, start, dur, steps) => anim(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], start, dur, `steps(${steps})`);
+
+$('bg').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }], { duration: ms(TOTAL), fill: 'both' });
+
+// S1 0 – 3.4
+span('s1', 0, 3.4, .15);
+document.querySelectorAll('#s1a').forEach(() => {});
+pop('s1a', .1, 'translateY(20px)', .3);
+typeOn('s1a', .1, 1.3, 28);
+slam('s1b', 1.6);
+anim('s1b', [{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }], 1.95, .35, 'linear');
+anim('s1e', [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 2.1, .6);
+
+// S2 3.4 – 7.4
+span('s2', 3.4, 7.4);
+pop('s2cap', 3.45);
+pop('phone', 3.6, 'translateY(500px) rotate(4deg)', .8);
+slam('stamp', 5.1, '-14deg', 'translate(-50%,-50%)');
+anim($('stamp').parentElement, [{ transform: 'translateY(0)' }, { transform: 'translateY(8px)' }, { transform: 'translateY(0)' }], 5.35, .2, 'ease-out');
+pop('s2sub', 5.6, 'translateY(20px)', .4);
+
+// S3 7.4 – 12.4
+span('s3', 7.4, 12.4);
+pop('s3cap', 7.45);
+anim('p1', [{ opacity: 0, transform: 'translateY(-260px) rotate(-12deg)' }, { opacity: 1, transform: 'rotate(-2deg)' }], 7.8, .5);
+anim('p2', [{ opacity: 0, transform: 'translateY(-260px) rotate(10deg)' }, { opacity: 1, transform: 'rotate(1.6deg)' }], 8.7, .5);
+anim('p3', [{ opacity: 0, transform: 'translateY(-260px) rotate(-9deg)' }, { opacity: 1, transform: 'rotate(-1deg)' }], 9.6, .5);
+const ring = $('ring'); const L = ring.getTotalLength(); ring.style.strokeDasharray = L;
+anim(ring, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], 10.4, .7, 'ease-in-out');
+slam('liar', 11.0, '8deg');
+
+// S4 12.4 – 16.2
+span('s4', 12.4, 16.2);
+pop('s4cap', 12.45);
+for (let i = 0; i < 6; i++) pop('c' + i, 12.75 + i * .22, 'translateY(70px) scale(.9)', .45);
+
+// S5 16.2 – 18.9
+span('s5', 16.2, 18.9, .2);
+slam('w1', 16.3); slam('w2', 17.0); slam('w3', 17.7);
+
+// S6 18.9 – end
+span('s6', 18.9, TOTAL);
+anim('logo', [{ opacity: 0, letterSpacing: '40px', filter: 'blur(12px)' }, { opacity: 1, letterSpacing: '14px', filter: 'blur(0)' }], 19.0, .9);
+anim('rule', [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 19.6, .5);
+pop('s6sub', 19.8, 'translateY(20px)', .4);
+pop('price', 20.3);
+pop('cta', 20.9, 'scale(.6)', .45);
+pop('pay', 21.3, 'translateY(16px)', .4);
+
+const all = document.getAnimations();
+all.forEach(a => a.pause());
+window.seek = t => { const v = ms(t); for (const a of all) a.currentTime = v; };
+window.seek(0);
+</script>
+</body>
+</html>

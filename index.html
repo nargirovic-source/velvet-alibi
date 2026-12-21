@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Velvet Alibi – heist mystery party games</title>
+  <meta name="description" content="Six heist mystery party games for 4–6 players. One of you is the thief. Play on your phones or print the kit. English & Serbian.">
+  <meta name="theme-color" content="#0d0c0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Velvet Alibi – heist mystery party games">
+  <meta property="og:description" content="One of you is the thief. Nobody knows who – except the thief. 6 cases for 4–6 players.">
+  <meta property="og:image" content="https://nargirovic-source.github.io/velvet-alibi/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+:root { --bg: #0d0c0a; --bg2: #17140f; --card: #1d1913; --line: #2e271d; --ink: #ece3cf; --muted: #a39780; --gold: #d6a84a; --gold2: #f1c86a; --red: #c0392b; --wrap: 1040px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.type { font-family: 'Special Elite', 'Courier New', monospace; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(13,12,10,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.logo { font: 700 15px/1 'Special Elite', monospace; letter-spacing: 4px; color: var(--gold2); text-decoration: none; text-shadow: 0 0 14px rgba(241,200,106,.45); }
+.top nav { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid #3a3226; border-radius: 99px; overflow: hidden; }
+.lang button { background: none; border: 0; color: var(--muted); font: 700 12px Inter; padding: 7px 11px; cursor: pointer; }
+.lang button.on { background: var(--gold); color: #1b150a; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 13px 20px; font: 800 15px Inter; text-decoration: none; border: 0; cursor: pointer; transition: transform .1s; }
+.btn:active { transform: scale(.98); }
+.btn-gold { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1b150a; box-shadow: 0 8px 28px rgba(214,168,74,.25), inset 0 -3px 0 rgba(0,0,0,.18); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid #4a3f2e; }
+.btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 72px 0 64px; background: radial-gradient(ellipse at 50% -10%, rgba(214,168,74,.22), transparent 60%), radial-gradient(ellipse at 90% 110%, rgba(192,57,43,.18), transparent 55%); border-bottom: 1px solid var(--line); }
+.hero .wrap { position: relative; text-align: center; }
+.kicker { font: 13px 'Special Elite', monospace; letter-spacing: 5px; color: var(--gold2); text-transform: uppercase; }
+.hero h1 { font: 900 clamp(38px, 7vw, 72px)/1.04 'Playfair Display', serif; margin: 14px auto 16px; max-width: 820px; }
+.hero h1 em { color: var(--gold2); font-style: italic; }
+.hero p.lead { font-size: clamp(17px, 2.3vw, 20px); color: #d6ccb6; max-width: 620px; margin: 0 auto 28px; }
+.hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.facts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.fact { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px; background: rgba(255,255,255,.02); }
+.tape { position: absolute; left: -10%; right: -10%; top: 18px; transform: rotate(-3deg); background: repeating-linear-gradient(-45deg, #e2b33c 0 26px, #17140f 26px 52px); height: 10px; opacity: .35; }
+
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+h2 { font: 900 clamp(28px, 4.4vw, 42px)/1.12 'Playfair Display', serif; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 30px; max-width: 640px; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; counter-reset: s; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; top: -14px; left: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #1b150a; font: 800 15px/30px Inter; text-align: center; }
+.step h3 { margin: 6px 0 6px; font-size: 18px; }
+.step p { margin: 0; color: #cfc5b0; font-size: 15px; }
+
+/* cases */
+.cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.case { background: linear-gradient(180deg, #221d15, #17140f); border: 1px solid #3a3226; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.case::after { content: attr(data-no); position: absolute; right: 16px; top: 12px; font: 13px 'Special Elite', monospace; color: #5c5040; letter-spacing: 2px; }
+.case .em { font-size: 40px; line-height: 1; }
+.case .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); margin-top: 12px; }
+.case h3 { font: 700 24px/1.15 'Playfair Display', serif; margin: 6px 0 8px; }
+.case p { color: #cfc5b0; font-size: 15px; margin: 0 0 18px; flex: 1; }
+.case .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px dashed #3a3226; padding-top: 14px; }
+.price { font: 800 20px Inter; }
+.price small { font-weight: 600; font-size: 13px; color: var(--muted); }
+
+/* bundle */
+.bundle { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; background: radial-gradient(circle at 0% 0%, rgba(214,168,74,.25), transparent 60%), #1a160f; border: 2px solid var(--gold); border-radius: 22px; padding: 34px; box-shadow: 0 0 60px rgba(214,168,74,.12); }
+.bundle .stamp { display: inline-block; transform: rotate(-4deg); border: 2px solid var(--red); color: #ff6b5c; font: 13px 'Special Elite', monospace; letter-spacing: 3px; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+.bundle h2 { margin-bottom: 8px; }
+.bundle ul { margin: 0; padding-left: 20px; color: #d6ccb6; }
+.bundle li { margin: 6px 0; }
+.bundle .buybox { text-align: center; background: rgba(0,0,0,.25); border-radius: 16px; padding: 24px; }
+.bundle .big { font: 900 54px/1 'Playfair Display', serif; color: var(--gold2); }
+.bundle .was { color: var(--muted); text-decoration: line-through; margin-right: 8px; }
+.bundle .save { color: #9be3b9; font-weight: 700; }
+
+/* included + faq */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.inc { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.inc .i { font-size: 26px; line-height: 1; }
+.inc b { display: block; margin-bottom: 2px; }
+.inc span { color: #cfc5b0; font-size: 14px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; margin-bottom: 10px; }
+summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; float: right; color: var(--gold2); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: '–'; }
+details p { margin: 0 0 16px; color: #cfc5b0; }
+
+/* buy */
+.buy { text-align: center; }
+.buy .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 8px 0 14px; }
+.note { color: var(--muted); font-size: 14px; }
+.social { display: inline-flex; align-items: center; gap: 8px; }
+
+/* evidence teaser */
+.teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.paper { background: #efe6cf; color: #2b2418; border-radius: 6px; padding: 18px 18px 16px; transform: rotate(-1.2deg); box-shadow: 0 10px 30px rgba(0,0,0,.5); font-family: 'Special Elite', monospace; font-size: 14px; position: relative; }
+.paper:nth-child(2) { transform: rotate(1deg); background: #fff3a8; }
+.paper:nth-child(3) { transform: rotate(-.6deg); background: #10141a; color: #7fd1ff; }
+.paper h4 { margin: 0 0 8px; font: 700 17px 'Playfair Display', serif; }
+.paper .st { position: absolute; right: 12px; top: 10px; border: 2px solid var(--red); color: var(--red); font-size: 10px; letter-spacing: 2px; padding: 2px 6px; transform: rotate(6deg); }
+.paper table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.paper td { padding: 3px 0; border-bottom: 1px dashed rgba(127,209,255,.25); }
+
+footer { padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; text-align: center; }
+footer .logo { display: inline-block; margin-bottom: 10px; }
+
+@media (max-width: 720px) {
+  .bundle { grid-template-columns: 1fr; padding: 24px; }
+  .hero { padding: 54px 0 48px; }
+  .top .logo { font-size: 13px; letter-spacing: 3px; }
+  .top .play-link { padding: 7px 10px; font-size: 12px; }
+  section { padding: 48px 0; }
+}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#">VELVET ALIBI</a>
+    <nav>
+      <a class="btn btn-ghost btn-sm play-link" data-href="play" data-t="haveCode"></a>
+      <div class="lang"><button data-lang="en">EN</button><button data-lang="sr">SR</button></div>
+    </nav>
+  </div></header>
+
+  <div class="hero"><div class="tape"></div><div class="wrap">
+    <div class="kicker" data-t="kicker"></div>
+    <h1 data-t="heroTitle" data-html></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#bundle" data-t="ctaBundle"></a>
+      <a class="btn btn-ghost" href="#cases" data-t="ctaCases"></a>
+    </div>
+    <div class="facts"><span class="fact" data-t="f1"></span><span class="fact" data-t="f2"></span><span class="fact" data-t="f3"></span><span class="fact" data-t="f4"></span></div>
+  </div></div>
+
+  <section id="how"><div class="wrap">
+    <h2 data-t="howTitle"></h2><p class="sub" data-t="howSub"></p>
+    <div class="steps" id="steps"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-t="evTitle"></h2><p class="sub" data-t="evSub"></p>
+    <div class="teaser" id="teaser"></div>
+  </div></section>
+
+  <section id="cases"><div class="wrap">
+    <h2 data-t="casesTitle"></h2><p class="sub" data-t="casesSub"></p>
+    <div class="cases" id="case-list"></div>
+  </div></section>
+
+  <section id="bundle"><div class="wrap">
+    <div class="bundle">
+      <div>
+        <div class="stamp" data-t="bundleStamp"></div>
+        <h2 data-t="bundleTitle"></h2>
+        <ul id="bundle-list"></ul>
+      </div>
+      <div class="buybox">
+        <div><span class="was" id="bundle-was"></span><span class="save" id="bundle-save"></span></div>
+        <div class="big" id="bundle-price"></div>
+        <div class="note" id="bundle-alt" style="margin:6px 0 16px"></div>
+        <a class="btn btn-gold" id="bundle-buy" style="width:100%" data-t="buyBundle"></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 data-t="incTitle"></h2><p class="sub" data-t="incSub"></p>
+    <div class="grid2" id="included"></div>
+  </div></section>
+
+  <section id="buy" class="buy"><div class="wrap">
+    <h2 data-t="buyTitle"></h2><p class="sub" style="margin:0 auto 20px" data-t="buySub"></p>
+    <div class="btns" id="buy-btns"></div>
+    <p class="note" data-t="buyNote"></p>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <h2 data-t="faqTitle"></h2><p class="sub"></p>
+    <div id="faq-list"></div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <a class="logo" href="#">VELVET ALIBI</a>
+    <div style="margin-bottom:14px"><a class="btn btn-gold btn-sm" data-href="play" data-t="haveCode"></a></div>
+    <div data-t="footer"></div>
+    <div id="footer-contact" style="margin-top:6px"></div>
+  </div></footer>
+
+<script>
+// =====================================================================
+// PODEŠAVANJA – ovde upiši linkove kad ih budeš imao.
+// buy: link ka stranici za plaćanje (Payhip, Gumroad, PayPal…) za svaki slučaj i za paket.
+//      Ako je prazno, dugme vodi na odeljak "Kako kupiti" (poruka na Instagramu/TikToku).
+// social: zasebni nalozi za engleski i srpski.
+// =====================================================================
+const CONFIG = {
+  price: { single: { eur: 7, rsd: 820 }, bundle: { eur: 29, rsd: 3400 } },
+  buy: { bundle: '', bank: '', museum: '', jewelry: '', casino: '', train: '', wedding: '' },
+  social: {
+    en: { instagram: '', tiktok: '' },
+    sr: { instagram: '', tiktok: '' },
+  },
+  email: '',
+};
+
+const CASES = [
+  { id: 'bank', emoji: '🏦',
+    en: { title: 'The Centennial Gold', tag: 'Bank vault robbery', teaser: 'A bank\'s 100th birthday party. A kilogram of gold on a velvet pedestal. One toast, four minutes, and an empty vault.' },
+    sr: { title: 'Stogodišnje zlato', tag: 'Pljačka bankarskog trezora', teaser: 'Proslava 100. rođendana banke. Kilogram zlata na postolju od somota. Jedna zdravica, četiri minuta i prazan trezor.' } },
+  { id: 'museum', emoji: '🖼️',
+    en: { title: 'The Midnight Masterpiece', tag: 'Museum painting heist', teaser: 'Museum Night, a famous painting, and a frame that is suddenly very, very empty.' },
+    sr: { title: 'Ponoćno remek-delo', tag: 'Krađa slike iz muzeja', teaser: 'Noć muzeja, čuvena slika i ram koji je odjednom veoma, veoma prazan.' } },
+  { id: 'jewelry', emoji: '💎',
+    en: { title: 'Diamonds at Closing Time', tag: 'Jewellery store theft', teaser: 'A private evening at a jewellery house. Forty-one diamonds on a velvet bust – and nobody has left the shop all night.' },
+    sr: { title: 'Dijamanti pred zatvaranje', tag: 'Krađa u zlatari', teaser: 'Privatno veče u zlatari. Četrdeset jedan dijamant na somotskoj bisti – a celo veče niko nije izašao iz radnje.' } },
+  { id: 'casino', emoji: '🎰',
+    en: { title: 'The Last Chip', tag: 'Casino chip theft', teaser: 'A high-roller tournament, a tray of gold chips, and a dealer who swears she never blinked.' },
+    sr: { title: 'Poslednji žeton', tag: 'Krađa žetona u kazinu', teaser: 'Turnir velikih igrača, poslužavnik zlatnih žetona i krupijerka koja se kune da nije trepnula.' } },
+  { id: 'train', emoji: '🚂',
+    en: { title: 'Night Train to Vienna', tag: 'Luxury train robbery', teaser: 'A sleeper train, a locked safe in the dining car, and six passengers who all "slept like babies".' },
+    sr: { title: 'Noćni voz za Beč', tag: 'Pljačka u luksuznom vozu', teaser: 'Spavaća kola, zaključan sef u vagon-restoranu i šest putnika koji su svi „spavali kao bebe”.' } },
+  { id: 'wedding', emoji: '🏆',
+    en: { title: 'The Missing Wedding Cup', tag: 'Stolen trophy at a fancy wedding', teaser: 'The family\'s silver cup goes missing between the first dance and the cake. The best man has questions.' },
+    sr: { title: 'Nestali svadbeni pehar', tag: 'Ukraden pehar na otmenoj svadbi', teaser: 'Porodični srebrni pehar nestaje između prvog plesa i torte. Kum ima pitanja.' } },
+];
+
+const T = {
+  en: {
+    haveCode: 'I have a code →', kicker: 'Heist mystery party games',
+    heroTitle: 'One of you is <em>the thief.</em><br>Nobody knows who.',
+    heroLead: 'Six crime scenes, one secret culprit, three rounds of evidence. Read the clues, catch the liar, vote – and find out if the thief got away.',
+    ctaBundle: 'Get all 6 cases', ctaCases: 'See the cases',
+    f1: '👥 4–6 players', f2: '⏱ 60–90 minutes', f3: '📱 phones or 🖨 paper', f4: '🇬🇧 English · 🇷🇸 Srpski',
+    howTitle: 'How it works', howSub: 'No app to install, no game master needed. Everybody plays – including the host.',
+    steps: [
+      ['Pick a case', 'Choose a heist and get your unlock code plus the printable kit.'],
+      ['Open your character', 'Everyone opens the game on their own phone and gets a secret role. One of you did it.'],
+      ['Three rounds of evidence', 'Every 10 minutes new clues unlock: logs, chats, photos, alibis. Talk, compare, accuse.'],
+      ['Vote and reveal', 'Everyone votes in secret. Then one phone opens the solution: did you catch the thief?'],
+    ],
+    evTitle: 'Real-looking evidence', evSub: 'Door logs, statements, chat screenshots, receipts, livestreams and floor plans – built to be argued over.',
+    ev: [['Statement', 'STATEMENT', '"I was in the kitchen the whole evening. The chef can confirm. Well – the chef was in the cellar."'], ['Sticky note', '', 'SAFE = 0000 ?!\nchange the code!!\nbuy milk'], ['Door log', '', '']],
+    casesTitle: 'The cases', casesSub: 'Each case is a complete game with a fixed solution and its own cast of 7 characters.',
+    buyCase: 'Buy', perCase: 'per case',
+    bundleStamp: 'BEST VALUE', bundleTitle: 'The complete collection – all 6 cases',
+    bundleList: ['6 complete heist mysteries', 'Play on phones or print the kits (A4 PDF)', 'English and Serbian versions included', 'Unlock codes for every case'],
+    was: (x) => x, save: (x) => `save ${x}`, buyBundle: 'Buy the bundle',
+    incTitle: 'What you get', incSub: 'Every case includes:',
+    inc: [['🔑', 'Unlock code', 'Opens the case in the web app on every phone at the table.'], ['🖨', 'Printable kit', 'A4 PDF with envelopes for every player, host guide and sealed solution.'], ['🎭', '7 characters', '4 core roles plus 2 optional ones for 5–6 players, and the victim.'], ['🧩', 'Fair puzzle', 'Every case is checked so it can be solved only by working together.'], ['🇷🇸', 'Two languages', 'Switch between English and Serbian at any moment.'], ['♾', 'Play anywhere', 'No account, no app store, no internet needed after the case opens.']],
+    buyTitle: 'How to buy', buySub: 'Pay online and get your kit right away – or send us a message and we\'ll sort it out with you.',
+    buyNote: 'After payment you receive the PDF kits and your unlock codes.',
+    dmIg: 'Message us on Instagram', dmTt: 'Message us on TikTok', mail: 'Email us', soon: 'Our Instagram and TikTok are coming soon',
+    faqTitle: 'Questions',
+    faq: [
+      ['Do we need to install anything?', 'No. The game runs in the phone\'s browser. Everyone opens the same link and types the same code.'],
+      ['Can we play without phones?', 'Yes. Print the kit: every player gets envelopes for their character and each round. The host can play too.'],
+      ['What if we are only 4?', 'Perfect. The two optional characters become a shared Case File that everyone reads.'],
+      ['Can we play the same case twice?', 'Each case has one fixed solution, so it is best played once per group. That\'s why there are six.'],
+      ['Is it a murder mystery?', 'No murders – these are robberies. Suitable for ages 14+.'],
+      ['How long does it take?', 'About 60–90 minutes: three rounds of 10 minutes, plus discussion and the final vote.'],
+    ],
+    footer: 'Mystery party games · © Velvet Alibi',
+  },
+  sr: {
+    haveCode: 'Imam kod →', kicker: 'Misterije pljački za druženje',
+    heroTitle: 'Jedno od vas je <em>lopov.</em><br>Niko ne zna ko.',
+    heroLead: 'Šest mesta zločina, jedan tajni krivac, tri runde dokaza. Čitajte tragove, uhvatite lažova, glasajte – i saznajte da li se lopov izvukao.',
+    ctaBundle: 'Uzmi svih 6 slučajeva', ctaCases: 'Pogledaj slučajeve',
+    f1: '👥 4–6 igrača', f2: '⏱ 60–90 minuta', f3: '📱 telefoni ili 🖨 papir', f4: '🇷🇸 Srpski · 🇬🇧 English',
+    howTitle: 'Kako se igra', howSub: 'Bez instaliranja aplikacije, bez voditelja igre. Svi igraju – i domaćin.',
+    steps: [
+      ['Izaberi slučaj', 'Izaberi pljačku i dobij kod za otključavanje i verziju za štampu.'],
+      ['Otvori svoj lik', 'Svako otvori igru na svom telefonu i dobije tajnu ulogu. Jedno od vas je to uradilo.'],
+      ['Tri runde dokaza', 'Na svakih 10 minuta otključavaju se novi tragovi: dnevnici, poruke, fotografije, alibiji. Pričajte, poredite, optužujte.'],
+      ['Glasanje i otkrivanje', 'Svi tajno glasaju. Onda jedan telefon otvori rešenje: da li ste uhvatili lopova?'],
+    ],
+    evTitle: 'Dokazi kao pravi', evSub: 'Dnevnici vrata, izjave, snimci ekrana poruka, računi, prenosi uživo i planovi zgrada – napravljeni da se oko njih svađate.',
+    ev: [['Izjava', 'IZJAVA', '„Celo veče sam bio u kuhinji. Kuvar može da potvrdi. Dobro – kuvar je bio u podrumu.”'], ['Papirić', '', 'SEF = 0000 ?!\npromeniti šifru!!\nkupiti mleko'], ['Dnevnik vrata', '', '']],
+    casesTitle: 'Slučajevi', casesSub: 'Svaki slučaj je cela igra sa jednim rešenjem i sopstvenom postavom od 7 likova.',
+    buyCase: 'Kupi', perCase: 'po slučaju',
+    bundleStamp: 'NAJBOLJA PONUDA', bundleTitle: 'Kompletna kolekcija – svih 6 slučajeva',
+    bundleList: ['6 kompletnih misterija pljački', 'Igra na telefonima ili odštampani kompleti (A4 PDF)', 'Srpska i engleska verzija uključene', 'Kodovi za otključavanje za svaki slučaj'],
+    was: (x) => x, save: (x) => `ušteda ${x}`, buyBundle: 'Kupi paket',
+    incTitle: 'Šta dobijaš', incSub: 'Svaki slučaj sadrži:',
+    inc: [['🔑', 'Kod za otključavanje', 'Otvara slučaj u veb-aplikaciji na svakom telefonu za stolom.'], ['🖨', 'Verzija za štampu', 'A4 PDF sa kovertama za svakog igrača, uputstvom za domaćina i zapečaćenim rešenjem.'], ['🎭', '7 likova', '4 osnovne uloge i 2 dodatne za 5–6 igrača, plus žrtva.'], ['🧩', 'Fer zagonetka', 'Svaki slučaj je proveren da se može rešiti samo zajedno.'], ['🇬🇧', 'Dva jezika', 'Prebaci između srpskog i engleskog u bilo kom trenutku.'], ['♾', 'Igraj bilo gde', 'Bez naloga, bez prodavnice aplikacija, bez interneta kad se slučaj otvori.']],
+    buyTitle: 'Kako kupiti', buySub: 'Plati onlajn i odmah dobij komplet – ili nam pošalji poruku i dogovorićemo se.',
+    buyNote: 'Posle uplate dobijaš PDF komplete i kodove za otključavanje.',
+    dmIg: 'Piši nam na Instagramu', dmTt: 'Piši nam na TikToku', mail: 'Pošalji mejl', soon: 'Instagram i TikTok stižu uskoro',
+    faqTitle: 'Pitanja',
+    faq: [
+      ['Da li treba nešto da instaliramo?', 'Ne. Igra radi u pregledaču na telefonu. Svi otvore isti link i ukucaju isti kod.'],
+      ['Možemo li da igramo bez telefona?', 'Da. Odštampajte komplet: svaki igrač dobija koverte za svoj lik i za svaku rundu. I domaćin igra.'],
+      ['Šta ako nas je samo četvoro?', 'Savršeno. Dva dodatna lika postaju zajednički Dosije koji svi čitaju.'],
+      ['Možemo li isti slučaj da igramo dvaput?', 'Svaki slučaj ima jedno rešenje, pa ga je najbolje igrati jednom po društvu. Zato ih ima šest.'],
+      ['Da li je ovo misterija ubistva?', 'Bez ubistava – ovo su pljačke. Pogodno za uzrast 14+.'],
+      ['Koliko traje?', 'Oko 60–90 minuta: tri runde po 10 minuta, plus diskusija i završno glasanje.'],
+    ],
+    footer: 'Misterije za druženje · © Velvet Alibi',
+  },
+};
+
+const ROOT = document.documentElement.dataset.root || './';
+let lang = new URLSearchParams(location.search).get('lang') || document.documentElement.dataset.lang || 'en';
+if (!T[lang]) lang = 'en';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (p) => (lang === 'sr' ? `${p.rsd.toLocaleString('sr-RS')} din` : `${p.eur} €`);
+const moneyAlt = (p) => (lang === 'sr' ? `${p.eur} €` : `${p.rsd.toLocaleString('sr-RS')} RSD`);
+
+function socials() {
+  const s = CONFIG.social[lang];
+  const out = [];
+  if (s.instagram) out.push(`<a class="btn btn-ghost social" target="_blank" rel="noopener" href="${esc(s.instagram)}">📸 ${esc(T[lang].dmIg)}</a>`);
+  if (s.tiktok) out.push(`<a class="btn btn-ghost social" target="_blank" rel="noopener" href="${esc(s.tiktok)}">🎵 ${esc(T[lang].dmTt)}</a>`);
+  if (CONFIG.email) out.push(`<a class="btn btn-ghost social" href="mailto:${esc(CONFIG.email)}">✉️ ${esc(T[lang].mail)}</a>`);
+  return out;
+}
+const buyHref = (id) => CONFIG.buy[id] || '#buy';
+
+function render() {
+  const L = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const v = L[el.dataset.t];
+    if (typeof v !== 'string') return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-href=play]').forEach((a) => { a.href = `${ROOT}play/?lang=${lang}`; });
+
+  document.getElementById('steps').innerHTML = L.steps.map(([h, p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+  const logRows = lang === 'sr'
+    ? [['20:14:05 – 20:16:40', 'Vrata otvorena'], ['20:51:30 – 20:53:12', 'Vrata otvorena'], ['21:27:44 – 21:31:02', 'Vrata otvorena'], ['22:09:18 – 22:10:55', 'Vrata otvorena']]
+    : [['20:14:05 – 20:16:40', 'Door open'], ['20:51:30 – 20:53:12', 'Door open'], ['21:27:44 – 21:31:02', 'Door open'], ['22:09:18 – 22:10:55', 'Door open']];
+  document.getElementById('teaser').innerHTML = L.ev.map(([h, st, text], i) => `<div class="paper">${st ? `<span class="st">${esc(st)}</span>` : ''}<h4>${esc(h)}</h4>${i === 2
+    ? `<table>${logRows.map((r) => `<tr><td>${r[0]}</td><td style="text-align:right">${esc(r[1])}</td></tr>`).join('')}</table>`
+    : text.split('\n').map((x) => `<div>${esc(x)}</div>`).join('')}</div>`).join('');
+
+  document.getElementById('case-list').innerHTML = CASES.map((c, i) => {
+    const x = c[lang];
+    return `<article class="case" data-no="№ ${i + 1}"><div class="em">${c.emoji}</div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.title)}</h3><p>${esc(x.teaser)}</p>
+      <div class="row"><div class="price">${money(CONFIG.price.single)} <small>${esc(L.perCase)}</small></div><a class="btn btn-gold btn-sm" href="${esc(buyHref(c.id))}"${CONFIG.buy[c.id] ? ' target="_blank" rel="noopener"' : ''}>${esc(L.buyCase)}</a></div></article>`;
+  }).join('');
+
+  const single = CONFIG.price.single, bundle = CONFIG.price.bundle;
+  const full = { eur: single.eur * 6, rsd: single.rsd * 6 };
+  const saved = { eur: full.eur - bundle.eur, rsd: full.rsd - bundle.rsd };
+  document.getElementById('bundle-list').innerHTML = L.bundleList.map((x) => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('bundle-was').textContent = money(full);
+  document.getElementById('bundle-save').textContent = L.save(money(saved));
+  document.getElementById('bundle-price').textContent = money(bundle);
+  document.getElementById('bundle-alt').textContent = `≈ ${moneyAlt(bundle)}`;
+  const bb = document.getElementById('bundle-buy');
+  bb.href = buyHref('bundle'); if (CONFIG.buy.bundle) { bb.target = '_blank'; bb.rel = 'noopener'; }
+
+  document.getElementById('included').innerHTML = L.inc.map(([i, b, s]) => `<div class="inc"><div class="i">${i}</div><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`).join('');
+
+  const so = socials();
+  const btns = [];
+  if (CONFIG.buy.bundle) btns.push(`<a class="btn btn-gold" target="_blank" rel="noopener" href="${esc(CONFIG.buy.bundle)}">${esc(L.buyBundle)} · ${money(bundle)}</a>`);
+  btns.push(...so);
+  document.getElementById('buy-btns').innerHTML = btns.length ? btns.join('') : `<span class="fact">${esc(L.soon)}</span>`;
+
+  document.getElementById('faq-list').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  document.getElementById('footer-contact').innerHTML = CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : '';
+}
+document.querySelector('.lang').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  lang = b.dataset.lang; render();
+});
+render();
+</script>
+</body>
+</html>
