@@ -55,6 +55,56 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0b0a08; c
 .answer { font:800 60px/1.2 Inter; margin-top:70px; max-width:900px; }
 .answer b { color:var(--gold2); }
 
+/* idea videos: keep clear of TikTok's right edge and bottom ~300px */
+.safe { position:absolute; inset:0; z-index:2; }
+.safe .scene { padding:130px 130px 340px 110px; }
+.safe .big { margin-right:-12px; }
+.chk { display:flex; align-items:center; gap:36px; font:800 78px/1.1 Inter; text-align:left; }
+.chk .bx { flex:none; width:92px; height:92px; border:6px solid var(--gold); border-radius:18px; position:relative; }
+.chk .bx svg { position:absolute; inset:-14px -20px 0 0; width:106px; height:100px; overflow:visible; }
+.chk.bad { color:var(--red); text-shadow:0 0 40px rgba(210,65,47,.5); } .chk.bad .bx { border-color:var(--red); }
+.checks { display:flex; flex-direction:column; gap:56px; margin-top:90px; }
+.embs { display:grid; grid-template-columns:repeat(2, 390px); gap:46px 30px; }
+.emb { text-wrap:balance; display:flex; flex-direction:column; align-items:center; font:700 38px/1.15 'Playfair Display'; }
+.emb svg { width:210px; height:210px; overflow:visible; margin-bottom:22px; }
+.list { display:flex; flex-direction:column; gap:36px; width:820px; text-align:left; }
+.list .row { font-size:54px; }
+.last { border:4px solid var(--red); border-radius:28px; background:rgba(210,65,47,.14); padding:34px 32px; box-shadow:0 0 60px rgba(210,65,47,.35); margin-top:14px; }
+.last b { display:block; font:900 72px/1.05 'Playfair Display'; color:var(--gold2); }
+.last span { display:block; font:700 42px/1.25 Inter; margin-top:12px; }
+.last .n { border-color:var(--red); color:#ff8d7c; }
+.st { position:relative; display:inline-block; font:900 124px/1.25 'Playfair Display'; }
+.st i { position:absolute; left:-18px; right:-18px; top:54%; height:14px; border-radius:7px; background:var(--red); transform-origin:left; }
+.bigph { width:500px; height:900px; border-radius:72px; background:#14110d; border:16px solid #2a241b; box-shadow:0 30px 90px rgba(0,0,0,.75), 0 0 0 3px #4a3f2e; position:relative; overflow:hidden; }
+.bigph .nt { position:absolute; top:20px; left:50%; width:130px; height:32px; margin-left:-65px; background:#000; border-radius:16px; z-index:3; }
+.bigph .scr { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:70px 34px 40px; background:#14110d; }
+.bigph .lg { font:700 30px 'Special Elite'; letter-spacing:5px; color:var(--gold2); }
+.bigph .lb { font:800 30px/1.3 Inter; color:var(--muted); margin-top:30px; }
+.bigph .bt { margin-top:44px; font:800 40px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:22px; padding:24px 44px; }
+.bigph .fld { margin-top:44px; width:380px; height:110px; border:4px solid var(--gold); border-radius:20px; display:flex; align-items:center; justify-content:center; gap:26px; }
+.bigph .fld u { width:26px; height:26px; border-radius:50%; background:var(--gold2); }
+.bigph .qq { font:900 280px/1 'Playfair Display'; color:var(--gold); margin-top:30px; }
+.bigph .rd { background:radial-gradient(circle at 50% 45%, #8c2116, #2a0b08 78%); }
+.bigph .rd b { font:900 108px/1.02 'Playfair Display'; color:#fff; text-shadow:0 0 40px rgba(255,80,60,.8); }
+.bigph .rd span { font:800 54px Inter; color:#ffb4a8; margin-top:40px; }
+.stack { position:relative; width:840px; } .stack > div { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.tbl { position:relative; width:840px; height:860px; }
+.tbl .top { position:absolute; left:180px; top:240px; width:480px; height:380px; border-radius:50%; background:radial-gradient(ellipse at 50% 35%, #4a2a1c, #22120c 75%); border:8px solid #6b4a2a; box-shadow:0 30px 70px rgba(0,0,0,.7); }
+.seat { position:absolute; width:170px; height:210px; margin:-105px 0 0 -85px; }
+.seat svg { width:170px; height:210px; overflow:visible; }
+.seat .mp { position:absolute; left:53px; top:104px; width:64px; height:102px; border-radius:13px; background:#0d0b08; border:5px solid var(--gold); color:var(--gold2); font:900 50px/88px 'Playfair Display'; text-align:center; }
+.seat .rp2 { position:absolute; left:53px; top:104px; width:64px; height:102px; border-radius:13px; background:#d2412f; border:5px solid #ff9a8a; box-shadow:0 0 50px 18px rgba(210,65,47,.8); }
+.seat .halo { position:absolute; left:-15px; top:-20px; width:200px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(210,65,47,.75), transparent 68%); }
+.card { position:absolute; width:104px; height:136px; border-radius:8px; background:#efe6cf; box-shadow:0 8px 24px rgba(0,0,0,.6); padding:18px 14px; }
+.card i { display:block; height:8px; border-radius:4px; background:#8a7a5a; margin-bottom:13px; }
+.card b { position:absolute; right:8px; bottom:4px; font:700 40px 'Special Elite'; color:#a8281a; }
+.ballot { position:absolute; width:56px; height:56px; border-radius:10px; background:#efe6cf; color:#a8281a; font:700 44px/60px 'Special Elite'; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,.6); }
+.sils { display:flex; flex-wrap:wrap; justify-content:center; gap:30px 20px; margin:60px 0; }
+.sil { position:relative; width:250px; height:300px; } .sil svg { width:250px; height:300px; }
+.sil b { position:absolute; left:0; right:0; top:26px; font:900 110px/1 'Playfair Display'; color:var(--gold2); }
+.crew { display:flex; align-items:center; gap:36px; text-align:left; font:800 58px/1.12 Inter; width:820px; }
+.crew svg { flex:none; width:130px; height:130px; overflow:visible; }
+
 /* end */
 .big { font:700 100px/1 'Special Elite'; letter-spacing:12px; color:var(--gold2); text-shadow:0 0 40px rgba(241,200,106,.55); }
 .rule { width:520px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:40px auto; }
@@ -174,7 +224,7 @@ if (kind === 'thief') {
     </div>
     <div class="h1 red" id="lie" style="font-size:92px;margin-top:80px">${S('Can they lie<br>to your face?', 'Može li da te<br>slaže u lice?')}</div>
   </section>
-  ${END(COMMENT, S('7 € per case · 4–6 players', '899 din po slučaju · 4–6 igrača'), S('6 heist mysteries<br>played on your own phones', '6 misterija pljački<br>igra se na vašim telefonima'))}`;
+  ${END(COMMENT, S('9.99 € per case · 4–6 players', '899 din po slučaju · 4–6 igrača'), S('6 heist mysteries<br>played on your own phones', '6 misterija pljački<br>igra se na vašim telefonima'))}`;
   build = () => {
     span('s1', 0, 3.2, .15); pop('bub', .2, 'translateY(60px) scale(.9)', .5);
     span('s2', 3.2, 6.1, .2); slam('yes', 3.3); pop('fun', 4.0, 'translateY(20px)', .4);
@@ -218,7 +268,7 @@ if (kind === 'pq' || kind === 'pa') {
     <section class="scene" id="s3">
       <div class="small" id="w1">${S('Want a whole evening of this?', 'Hoćeš celo veče ovakvih zagonetki?')}</div>
       <div class="h1" id="w2" style="font-size:92px;margin-top:26px">${P.kase}</div>
-      <div class="small" id="w3" style="margin-top:22px">${S('a heist mystery for 4–6 friends · 7 €', 'misterija pljačke za 4–6 drugara · 899 din')}</div>
+      <div class="small" id="w3" style="margin-top:22px">${S('a heist mystery for 4–6 friends · 9.99 €', 'misterija pljačke za 4–6 drugara · 899 din')}</div>
       <div class="cta" id="cta">${COMMENT}</div>
       <div class="cta2" id="logo2" style="font:700 34px 'Special Elite';letter-spacing:8px;color:var(--gold2);margin-top:50px">VELVET ALIBI</div>
     </section>`;
@@ -239,6 +289,166 @@ if (kind === 'pq' || kind === 'pa') {
       pop('w1', 7.3, 'translateY(20px)', .35); pop('w2', 7.55, 'translateY(30px)', .45); pop('w3', 7.9, 'translateY(16px)', .3); pop('cta', 8.3, 'scale(.6)', .4); pop('logo2', 8.7, 'translateY(10px)', .3);
     };
   }
+}
+
+/* ---------- idea videos (English) ---------- */
+const EMB = {
+  bank: ['#d6a84a', 'The Centennial Gold', '<circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="16"/><path d="M100 84 V44 M100 116 V156 M84 100 H44 M116 100 H156 M89 89 L62 62 M111 111 L138 138 M111 89 L138 62 M89 111 L62 138"/><path d="M188 70 v60"/>'],
+  museum: ['#c9a27a', 'The Midnight Masterpiece', '<rect x="18" y="30" width="164" height="140" rx="6"/><rect x="38" y="50" width="124" height="100"/><path d="M18 30 l20 20 M182 30 l-20 20 M18 170 l20 -20 M182 170 l-20 -20"/><path d="M60 128 l26 -30 l18 18 l14 -14 l24 26" stroke-dasharray="6 10"/>'],
+  jewelry: ['#8fc4e0', 'Diamonds at Closing Time', '<path d="M30 78 L62 32 H138 L170 78 L100 172 Z"/><path d="M30 78 H170 M62 32 L80 78 L100 172 L120 78 L138 32 M80 78 L100 32 L120 78"/>'],
+  casino: ['#5fbf8a', 'The Last Chip', '<circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="56"/><path d="M100 14 v24 M100 162 v24 M14 100 h24 M162 100 h24 M39 39 l17 17 M144 144 l17 17 M161 39 l-17 17 M56 144 l-17 17"/><path d="M84 92 q16 -26 32 0 q-16 26 -32 0z"/>'],
+  train: ['#b48ad8', 'Night Train to Vienna', '<rect x="20" y="52" width="160" height="96" rx="14"/><rect x="38" y="70" width="30" height="30" rx="4"/><rect x="85" y="70" width="30" height="30" rx="4"/><rect x="132" y="70" width="30" height="30" rx="4"/><path d="M20 118 H180"/><circle cx="56" cy="162" r="14"/><circle cx="144" cy="162" r="14"/><path d="M6 180 H194"/>'],
+  wedding: ['#e3a6b4', 'The Missing Wedding Cup', '<path d="M56 30 H144 V62 C144 104 122 124 100 124 C78 124 56 104 56 62 Z"/><path d="M56 44 C24 44 24 92 66 96 M144 44 C176 44 176 92 134 96"/><path d="M100 124 V150 M70 172 H130 L122 150 H78 Z"/>'],
+};
+const LINE = (body, col = '#d6a84a', w = 7) => `<svg viewBox="0 0 200 200" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const PERSON = (fill, stroke) => `<svg viewBox="0 0 170 210"><path d="M12 208 C12 138 48 118 85 118 C122 118 158 138 158 208 Z" fill="${fill}" stroke="${stroke}" stroke-width="5"/><circle cx="85" cy="62" r="46" fill="${fill}" stroke="${stroke}" stroke-width="5"/></svg>`;
+const BIO = 'Link in bio';
+const IDEA_SUB = '6 heist mysteries · 4–6 players<br>played on your own phones';
+if (kind.startsWith('idea')) root.className = 'safe';
+const draw = (el, start, dur = .3) => { el.setAttribute('pathLength', '1'); el.style.strokeDasharray = 1; anim(el, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], start, dur, 'ease-out'); };
+
+if (kind === 'idea10') {
+  TOTAL = 9;
+  const it = (t, i) => `<div class="chk${i === 2 ? ' bad' : ''}" id="c${i}"><div class="bx"><svg viewBox="0 0 106 100"><path id="t${i}" d="M22 56 L46 82 L96 18" fill="none" stroke="${i === 2 ? '#ff6a55' : '#f1c86a'}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>${t}</div></div>`;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h1" id="a1" style="font-size:124px">New Year’s<br>plans:</div>
+    <div class="checks">${['snacks', 'music', 'one thief'].map(it).join('')}</div></section>
+  ${END('Save this for the 31st', BIO, IDEA_SUB)}`;
+  build = () => {
+    span('s1', 0, 5.9, .12); pop('a1', .05, 'translateY(30px)', .4);
+    [0, 1, 2].forEach(i => { pop('c' + i, .7 + i * .25, 'translateX(-50px)', .35); draw($('t' + i), [1.8, 2.7, 3.8][i], .3); });
+    endAnim(5.9);
+  };
+}
+
+if (kind === 'idea21') {
+  TOTAL = 12;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="bubble" id="bub"><div class="rp"><i></i>Comment</div><div class="tx">Someone should make a heist game for friends.</div></div></section>
+  <section class="scene" id="s2"><div class="h1" id="did" style="font-size:190px;color:var(--gold2)">So we<br>did.</div></section>
+  <section class="scene" id="s3"><div class="embs">${Object.keys(EMB).map((k, i) => `<div class="emb" id="e${i}">${LINE(EMB[k][2], EMB[k][0], 6)}<div>${EMB[k][1]}</div></div>`).join('')}</div></section>
+  ${END('Comment your pick', BIO, '<span style="font:900 66px/1.15 \'Playfair Display\';color:var(--ink)">Bank, casino<br>or museum?</span>')}`;
+  build = () => {
+    span('s1', 0, 2.9, .12); pop('bub', .1, 'translateY(60px) scale(.9)', .45);
+    span('s2', 2.9, 4.5, .1); slam('did', 3.0);
+    span('s3', 4.5, 8.9); for (let i = 0; i < 6; i++) pop('e' + i, 4.7 + i * .32, 'translateY(50px) scale(.85)', .4);
+    endAnim(8.9);
+  };
+}
+
+if (kind === 'idea26') {
+  TOTAL = 15;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h1" id="a1">5 games<br>for a night in.</div><div class="h1 red" id="a2" style="font-size:88px;margin-top:50px">The last one ends<br>in an accusation.</div></section>
+  <section class="scene" id="s2"><div class="list">
+    ${['Charades', 'Two truths and a lie', 'Pictionary', 'Would you rather'].map((t, i) => `<div class="row" id="g${i}"><div class="n">${i + 1}</div><div>${t}</div></div>`).join('')}
+    <div class="row last" id="g4"><div class="n">5</div><div><b>Velvet Alibi</b><span>One of you is<br>secretly the thief.</span></div></div>
+  </div></section>
+  ${END('Save it for game night', BIO, IDEA_SUB)}`;
+  build = () => {
+    span('s1', 0, 3.2, .12); pop('a1', .05, 'translateY(30px)', .4); slam('a2', 1.2);
+    span('s2', 3.2, 11.6); [3.4, 4.4, 5.4, 6.4].forEach((s, i) => pop('g' + i, s, 'translateX(-60px)', .35)); slam('g4', 7.8);
+    endAnim(11.6);
+  };
+}
+
+if (kind === 'idea15') {
+  TOTAL = 12;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h1" id="a1" style="font-size:118px">Still no plan<br>for tomorrow<br>night?</div></section>
+  <section class="scene" id="s2"><div class="h2" id="need" style="margin-bottom:50px">You don’t need</div>
+    ${['a box', 'a host', 'an app'].map((t, i) => `<div><span class="st" id="w${i}">${t}<i id="x${i}"></i></span></div>`).join('')}</section>
+  <section class="scene" id="s3">
+    <div class="stack" style="height:150px;margin-bottom:36px">${['1. Open the link', '2. Type the code', '3. Get your secret role'].map((t, i) => `<div id="k${i}"><div class="h2">${t}</div></div>`).join('')}</div>
+    <div class="bigph" id="phn"><div class="nt"></div>
+      <div class="scr"><div class="lg">VELVET ALIBI</div><div class="lb">A heist mystery<br>for 4–6 players</div><div class="bt">Start</div></div>
+      <div class="scr" id="v1"><div class="lg">VELVET ALIBI</div><div class="lb">Your code</div><div class="fld"><u id="d0"></u><u id="d1"></u><u id="d2"></u><u id="d3"></u></div><div class="bt">Unlock</div></div>
+      <div class="scr" id="v2"><div class="lg">SECRET ROLE</div><div class="qq">?</div><div class="lb">For your eyes only</div></div>
+    </div></section>
+  ${END('Link in bio', '4–6 players · 60–90 minutes', '6 heist mysteries<br>played on your own phones')}`;
+  build = () => {
+    span('s1', 0, 2.2, .12); pop('a1', .05, 'translateY(30px)', .4);
+    span('s2', 2.2, 5.3, .2); pop('need', 2.25, 'translateY(20px)', .3);
+    [0, 1, 2].forEach(i => { pop('w' + i, 2.5 + i * .2, 'translateY(30px)', .3); anim('x' + i, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 3.3 + i * .5, .25, 'ease-out'); });
+    span('s3', 5.3, 9.3, .25); pop('phn', 5.35, 'translateY(120px)', .45);
+    span('k0', 5.4, 6.6, .1); span('k1', 6.6, 7.9, .1); span('k2', 7.9, 9.4, .1);
+    anim('v1', [{ transform: 'translateX(100%)' }, { transform: 'none' }], 6.5, .25); anim('v2', [{ transform: 'translateX(100%)' }, { transform: 'none' }], 7.8, .25);
+    for (let i = 0; i < 4; i++) anim('d' + i, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 6.9 + i * .15, .12);
+    endAnim(9.3);
+  };
+}
+
+if (kind === 'idea7') {
+  TOTAL = 31;
+  const P6 = [[420, 105], [735, 260], [735, 600], [420, 750], [105, 600], [105, 260]], TH = 2;
+  const tone = ['#3a4a5c', '#4b3a55', '#5a4632', '#33513f', '#5a3a3a', '#3c4a4a'];
+  const CAP = [
+    ['4–6 friends.<br>One table.', 3.2, 5.9], ['Everyone gets a <em>secret role</em><br>on their own phone.', 5.9, 9.4],
+    ['One of you is<br><em style="color:#ff6a55">secretly the thief.</em>', 9.4, 13.2], ['3 rounds of <em>new evidence.</em>', 13.2, 18.2],
+    ['Share clues. Ask questions.<br><em style="color:#ff6a55">The thief has to lie.</em>', 18.2, 21.4], ['Then: a <em>secret vote.</em>', 21.4, 24.6]];
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="tagline" id="tag" style="margin-bottom:60px">How to play</div><div class="h1 red" id="a1" style="margin:0">One of you<br>is the thief.</div></section>
+  <section class="scene" id="s2"><div class="stack" style="height:210px;margin-bottom:40px">${CAP.map((c, i) => `<div id="k${i}"><div class="h2">${c[0]}</div></div>`).join('')}</div>
+    <div class="tbl"><div class="top"></div>
+      ${P6.map(([x, y], i) => `<div class="seat" id="p${i}" style="left:${x}px;top:${y}px">${i === TH ? '<div class="halo" id="halo"></div>' : ''}<div style="position:relative">${PERSON(tone[i], '#8b7a5c')}</div><div class="mp" id="m${i}">?</div>${i === TH ? '<div class="rp2" id="rp"></div>' : ''}</div>`).join('')}
+      ${[0, 1, 2].map(i => `<div class="card" id="cd${i}" style="left:${244 + i * 124}px;top:362px"><i></i><i style="width:80%"></i><i style="width:55%"></i><b>${i + 1}</b></div>`).join('')}
+      ${P6.map((p, i) => `<div class="ballot" id="b${i}" style="left:${280 + (i % 3) * 112}px;top:${360 + Math.floor(i / 3) * 86}px">×</div>`).join('')}
+    </div>
+    <div class="stack" style="height:80px;margin-top:20px"><div id="only"><div class="small" style="color:#ffb4a8">Only you can see this. The others can’t.</div></div></div></section>
+  <section class="scene" id="s3"><div class="h1" id="c1" style="font-size:170px;color:var(--gold2)">Caught…</div><div class="h1 red" id="c2" style="margin-top:60px">or did the thief<br>get away?</div></section>
+  ${END('Save this for game night', BIO, '6 heist mysteries · 4–6 players<br>60–90 minutes · no app to install')}`;
+  build = () => {
+    span('s1', 0, 3.0, .12); slam('tag', .1, '-3deg'); slam('a1', .7);
+    span('s2', 3.0, 24.6, .3); CAP.forEach((c, i) => span('k' + i, c[1], c[2], .15));
+    P6.forEach(([x, y], i) => {
+      pop('p' + i, 3.4 + i * .22, 'scale(.5)', .35); pop('m' + i, 6.2 + i * .22, 'translateY(-50px) scale(.4)', .35);
+      const dx = x - 28 - (280 + (i % 3) * 112), dy = y - 28 - (360 + Math.floor(i / 3) * 86);
+      anim('b' + i, [{ opacity: 0, transform: `translate(${dx}px,${dy}px)` }, { opacity: 1, transform: `translate(${dx}px,${dy}px)`, offset: .2 }, { opacity: 1, transform: 'none' }], 21.9 + i * .28, .5);
+    });
+    span('halo', 9.9, 13.2, .3); span('rp', 9.9, 13.2, .3); span('only', 10.5, 13.2, .25);
+    [13.7, 15.1, 16.5].forEach((s, i) => anim('cd' + i, [{ opacity: 0, transform: 'translateY(-240px) rotate(-16deg)', offset: 0 }, { opacity: 1, transform: `rotate(${[-5, 2, 6][i]}deg)`, offset: .4 / (21.6 - s) }, { opacity: 1, transform: `rotate(${[-5, 2, 6][i]}deg)`, offset: (21.3 - s) / (21.6 - s) }, { opacity: 0, transform: `rotate(${[-5, 2, 6][i]}deg)`, offset: 1 }], s, 21.6 - s, 'linear'));
+    span('s3', 24.6, 27.7, .2); slam('c1', 24.8); pop('c2', 25.9, 'translateY(40px)', .5);
+    endAnim(27.7);
+  };
+}
+
+if (kind === 'idea2') {
+  TOTAL = 12;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h2" id="a1" style="font-size:66px;margin-bottom:56px">Your phone just told you:</div>
+    <div class="bigph" id="phn"><div class="nt"></div>
+      <div class="scr"><div class="lg">SECRET ROLE</div><div class="qq">?</div><div class="bt" id="tap">Tap to reveal</div></div>
+      <div class="scr rd" id="rd"><b>YOU<br>DID IT.</b><span>Now lie.</span></div></div></section>
+  <section class="scene" id="s2"><div class="h1" id="b1" style="font-size:96px">Your friends<br>don’t know.</div>
+    <div class="sils">${[0, 1, 2, 3, 4].map(i => `<div class="sil" id="f${i}">${PERSON('#17130e', '#5d4f38')}<b>?</b></div>`).join('')}</div>
+    <div class="h2" id="b2">Not yet.</div></section>
+  ${END('Send this to your worst liar', BIO, IDEA_SUB)}`;
+  build = () => {
+    span('s1', 0, 5.4, .12); pop('a1', .05, 'translateY(20px)', .35); pop('phn', .25, 'translateY(100px)', .45);
+    anim('tap', [{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(.88)' }], 1.0, 1.4, 'ease-in-out');
+    anim('rd', [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(1)' }], 2.4, .25, 'ease-out');
+    span('s2', 5.4, 8.9, .2); pop('b1', 5.5, 'translateY(30px)', .4); for (let i = 0; i < 5; i++) pop('f' + i, 5.9 + i * .2, 'translateY(60px)', .35); pop('b2', 7.4, 'translateY(20px)', .35);
+    endAnim(8.9);
+  };
+}
+
+if (kind === 'idea25') {
+  TOTAL = 10;
+  const CREW = [
+    ['The driver', '<circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="20"/><path d="M80 100 H20 M120 100 H180 M100 120 V180"/>'],
+    ['The hacker', '<rect x="34" y="40" width="132" height="92" rx="8"/><path d="M12 160 H188 M66 72 l22 16 l-22 16 M100 106 h32"/>'],
+    ['The one who “slept the whole time”', '<path d="M130 160 A76 76 0 1 1 96 24 A60 60 0 0 0 130 160 Z"/><path d="M128 40 h40 l-40 44 h40"/>'],
+    ['The liar', '<path d="M18 70 C50 52 80 62 100 76 C120 62 150 52 182 70 C180 124 144 142 100 112 C56 142 20 124 18 70 Z"/><path d="M50 88 q18 -14 34 6 M116 94 q16 -20 34 -6"/>']];
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h1" id="a1" style="margin-bottom:80px">Pick your crew:</div>
+    <div class="list" style="gap:64px">${CREW.map((c, i) => `<div class="crew" id="r${i}">${LINE(c[1], i === 3 ? '#ff6a55' : '#f1c86a', 9)}<div>${c[0]}</div></div>`).join('')}</div></section>
+  <section class="scene" id="s2"><div class="h2" id="b1" style="font-size:72px">In our game,<br>one of them is</div><div class="h1 red" id="b2" style="font-size:134px">secretly<br>the thief.</div></section>
+  ${END('Tag your crew', BIO, IDEA_SUB)}`;
+  build = () => {
+    span('s1', 0, 5.0, .12); pop('a1', .05, 'translateY(30px)', .4); [.8, 1.5, 2.2, 3.2].forEach((s, i) => pop('r' + i, s, 'translateX(-60px)', .35));
+    span('s2', 5.0, 7.4, .15); pop('b1', 5.1, 'translateY(20px)', .35); slam('b2', 5.7);
+    endAnim(7.4);
+  };
 }
 
 window.TOTAL = TOTAL;

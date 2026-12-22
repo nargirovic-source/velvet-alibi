@@ -204,6 +204,40 @@ def shorts(kind):
         ev += [(7.1, sting(2.5), .9), (8.3, ding(), .8)]
         return 10, ev
 
+    def finish(t0):  # end card, timed like endAnim() in shorts.html
+        return [(t0 - .1, sting(2.5), 1.0), (t0 + .8, ding(), .8)]
+    if kind == 'idea10':
+        ev += [(.02, whoosh(.45), .6)] + [(.75 + i * .25, tick(), .6) for i in range(3)]
+        ev += [(1.8, scribble(.3), 1.3), (2.7, scribble(.3), 1.3), (3.8, scribble(.3), 1.3), (3.98, thud(1.3), 1.1)]
+        return 9, ev + finish(5.9)
+    if kind == 'idea21':
+        ev += [(.08, tick(), 1.0), (.1, whoosh(.45), .5)] + typing(.4, 1.5, 20)
+        ev += [(3.18, thud(1.3), 1.1), (4.35, whoosh(.5), .6)] + [(4.75 + i * .32, tick(), 1.0) for i in range(6)] + [(4.8, shimmer(1.6), .6)]
+        return 12, ev + finish(8.9)
+    if kind == 'idea26':
+        ev += [(.02, whoosh(.45), .6), (1.42, thud(1.1), 1.0), (3.0, whoosh(.5), .6)]
+        ev += [(s, tick(), 1.0) for s in (3.45, 4.45, 5.45, 6.45)] + [(7.4, whoosh(.45), .7), (8.02, thud(1.4), 1.1)]
+        return 15, ev + finish(11.6)
+    if kind == 'idea15':
+        ev += [(.02, whoosh(.45), .6), (2.05, whoosh(.45), .6)] + [(3.3 + i * .5, scribble(.27), 1.4) for i in range(3)]
+        ev += [(5.2, whoosh(.5), .7), (6.42, whoosh(.3), .5)] + [(6.9 + i * .15, click(), .9) for i in range(4)] + [(7.72, whoosh(.3), .5), (8.0, thud(.8), .8)]
+        return 12, ev + finish(9.3)
+    if kind == 'idea7':
+        ev += [(.28, thud(.7), .8), (.92, thud(1.2), 1.0), (2.8, whoosh(.5), .6)] + [(3.45 + i * .22, tick(), .9) for i in range(6)]
+        ev += [(6.25 + i * .22, tick(), .9) for i in range(6)] + [(9.2, whoosh(.5), .6), (9.95, thud(1.4), 1.1)]
+        ev += [(s + .25, paper(), 1.1) for s in (13.7, 15.1, 16.5)] + [(18.1, whoosh(.45), .5)] + typing(18.5, 1.8, 20)
+        ev += [(21.3, whoosh(.45), .5)] + [(22.3 + i * .28, paper(), .7) for i in range(6)]
+        ev += [(25.02, thud(1.4), 1.1), (25.8, whoosh(.5), .6)]
+        return 31, ev + finish(27.7)
+    if kind == 'idea2':
+        ev += [(.1, whoosh(.5), .6), (1.35, tick(), .6), (2.05, tick(), .6), (2.33, click(), 1.0), (2.45, thud(1.5), 1.1)]
+        ev += [(5.25, whoosh(.45), .6)] + [(5.95 + i * .2, tick(), .9) for i in range(5)] + [(7.42, thud(.6), .7)]
+        return 12, ev + finish(8.9)
+    if kind == 'idea25':
+        ev += [(.02, whoosh(.45), .6)] + [(s + .05, tick(), 1.0) for s in (.8, 1.5, 2.2)] + [(3.25, thud(.8), .8)]
+        ev += [(4.85, whoosh(.45), .6), (5.92, thud(1.4), 1.1)]
+        return 10, ev + finish(7.4)
+
 
 if __name__ == '__main__':
     kind, out = sys.argv[1], sys.argv[2]
