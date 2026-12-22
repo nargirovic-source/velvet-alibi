@@ -2,7 +2,10 @@
 //
 //   MYSTERY_MASTER=... node tools/mystery.mjs seal   <case>   private/<case>.mjs  -> play/cases/<case>.js (šifrovano)
 //   MYSTERY_MASTER=... node tools/mystery.mjs open   <case>   play/cases/<case>.js -> private/<case>.json
-//   MYSTERY_MASTER=... node tools/mystery.mjs codes  <case>   ispisuje kodove za otključavanje (za prodaju)
+//   MYSTERY_MASTER=... node tools/mystery.mjs codes  <case> [en|sr]   kodovi za otključavanje (bez jezika: stari dvojezični)
+//
+// "seal" pravi tri fajla: <case>.js (stari, dvojezični kodovi), <case>.en.js i <case>.sr.js
+// (samo taj jezik, sa svojim kodovima). Kod iz jedne jezičke grupe otvara samo taj jezik.
 //   MYSTERY_MASTER=... node tools/mystery.mjs verify <case>   proverava logiku (ispisuje samo OK/greške)
 //
 // Sadržaj slučaja je šifrovan (AES-GCM) nasumičnim ključem. Taj ključ je zasebno
@@ -20,16 +23,17 @@ const ITER = 150000;
 const CODES_PER_CASE = 50;
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-const [, , cmd, caseId] = process.argv;
+const [, , cmd, caseId, codeLang] = process.argv;
+const LANGS = ['en', 'sr'];
 const MASTER = process.env.MYSTERY_MASTER;
 if (!cmd || !caseId) { console.log('Upotreba: node tools/mystery.mjs seal|open|codes|verify <case>'); process.exit(1); }
 if (!MASTER && cmd !== 'verify') { console.log('Fali MYSTERY_MASTER.'); process.exit(1); }
 
 export const normCode = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-async function codeFor(id, i) {
+async function codeFor(id, i, lang) {
   const key = await crypto.subtle.importKey('raw', enc.encode(MASTER), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(`${id}:${i}`)));
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(lang ? `${id}:${lang}:${i}` : `${id}:${i}`)));
   let s = '';
   for (let k = 0; k < 8; k++) s += ALPH[mac[k] % ALPH.length];
   return `${id.toUpperCase()}-${s.slice(0, 4)}-${s.slice(4)}`;
@@ -52,6 +56,30 @@ async function loadSource(id) {
   const j = new URL(`../private/${id}.json`, import.meta.url);
   if (existsSync(j)) return JSON.parse(readFileSync(j, 'utf8'));
   throw new Error(`Nema izvora private/${id}.mjs ni .json (pokreni "open").`);
+}
+
+// Zadrži samo jedan jezik: svaki objekat koji ima i "en" i "sr" ostaje samo sa izabranim.
+function onlyLang(v, L) {
+  if (Array.isArray(v)) return v.map((x) => onlyLang(x, L));
+  if (v && typeof v === 'object') {
+    const o = {};
+    const pair = 'en' in v && 'sr' in v;
+    for (const [k, x] of Object.entries(v)) if (!(pair && LANGS.includes(k) && k !== L)) o[k] = onlyLang(x, L);
+    return o;
+  }
+  return v;
+}
+
+async function sealTo(file, key, content, codes, lang) {
+  const rawKey = crypto.getRandomValues(new Uint8Array(32));
+  const ck = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, ck, enc.encode(JSON.stringify(content)))));
+  const wraps = [{ id: 'master', ...(await wrap(MASTER, rawKey)) }];
+  for (const c of codes) { const n = normCode(c); wraps.push({ id: await entryId(n), ...(await wrap(n, rawKey)) }); }
+  const sealed = { id: caseId, ...(lang ? { lang } : {}), version: content.version || 1, iter: ITER, iv: b64(iv), data, wraps };
+  writeFileSync(new URL(`../play/cases/${file}`, import.meta.url),
+    `// Šifrovan sadržaj slučaja "${key}". Otključava se kodom.\n(window.SEALED_CASES = window.SEALED_CASES || {})[${JSON.stringify(key)}] = ${JSON.stringify(sealed)};\n`);
 }
 
 async function openSealed(id) {
@@ -133,25 +161,17 @@ function verify(C) {
 // ---------------------------------------------------------------------------
 if (cmd === 'seal') {
   const C = await loadSource(caseId);
-  const rawKey = crypto.getRandomValues(new Uint8Array(32));
-  const ck = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt']);
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, ck, enc.encode(JSON.stringify(C)))));
-  const wraps = [{ id: 'master', ...(await wrap(MASTER, rawKey)) }];
-  for (let i = 1; i <= CODES_PER_CASE; i++) {
-    const code = normCode(await codeFor(caseId, i));
-    wraps.push({ id: await entryId(code), ...(await wrap(code, rawKey)) });
-  }
-  const sealed = { id: caseId, version: C.version || 1, iter: ITER, iv: b64(iv), data, wraps };
-  writeFileSync(new URL(`../play/cases/${caseId}.js`, import.meta.url),
-    `// Šifrovan sadržaj slučaja "${caseId}". Otključava se kodom.\n(window.SEALED_CASES = window.SEALED_CASES || {})[${JSON.stringify(caseId)}] = ${JSON.stringify(sealed)};\n`);
-  console.log(`Zapečaćeno: play/cases/${caseId}.js (${CODES_PER_CASE} kodova)`);
+  const N = Array.from({ length: CODES_PER_CASE }, (_, i) => i + 1);
+  await sealTo(`${caseId}.js`, caseId, C, await Promise.all(N.map((i) => codeFor(caseId, i))));
+  for (const L of LANGS) await sealTo(`${caseId}.${L}.js`, `${caseId}.${L}`, onlyLang(C, L), await Promise.all(N.map((i) => codeFor(caseId, i, L))), L);
+  console.log(`Zapečaćeno: play/cases/${caseId}.js + .en.js + .sr.js (${CODES_PER_CASE} kodova svaki)`);
 } else if (cmd === 'open') {
   const C = await openSealed(caseId);
   writeFileSync(new URL(`../private/${caseId}.json`, import.meta.url), JSON.stringify(C, null, 2));
   console.log(`Otvoreno: private/${caseId}.json`);
 } else if (cmd === 'codes') {
-  for (let i = 1; i <= CODES_PER_CASE; i++) console.log(await codeFor(caseId, i));
+  if (codeLang && !LANGS.includes(codeLang)) { console.log('Jezik mora biti en ili sr.'); process.exit(1); }
+  for (let i = 1; i <= CODES_PER_CASE; i++) console.log(await codeFor(caseId, i, codeLang));
 } else if (cmd === 'verify') {
   const C = MASTER && !existsSync(new URL(`../private/${caseId}.mjs`, import.meta.url)) ? await openSealed(caseId) : await loadSource(caseId);
   const bad = verify(C);

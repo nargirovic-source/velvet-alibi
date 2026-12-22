@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Velvet Alibi – heist mystery party games</title>
-  <meta name="description" content="Six heist mystery party games for 4–6 players. One of you is the thief. Play on your phones or print the kit. English & Serbian.">
+  <meta name="description" content="Six heist mystery party games for 4–6 players. One of you is the thief. Play on your phones or print the kit.">
   <meta name="theme-color" content="#0d0c0a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Velvet Alibi – heist mystery party games">
@@ -133,7 +133,7 @@ footer .logo { display: inline-block; margin-bottom: 10px; }
     <a class="logo" href="#">VELVET ALIBI</a>
     <nav>
       <a class="btn btn-ghost btn-sm play-link" data-href="play" data-t="haveCode"></a>
-      <div class="lang"><button data-lang="en">EN</button><button data-lang="sr">SR</button></div>
+      <a class="btn btn-ghost btn-sm" href="sr/" lang="sr" title="Srpska verzija">🇷🇸 SR</a>
     </nav>
   </div></header>
 
@@ -200,6 +200,7 @@ footer .logo { display: inline-block; margin-bottom: 10px; }
     <div style="margin-bottom:14px"><a class="btn btn-gold btn-sm" data-href="play" data-t="haveCode"></a></div>
     <div data-t="footer"></div>
     <div id="footer-contact" style="margin-top:6px"></div>
+    <div style="margin-top:14px"><a href="sr/" lang="sr" data-t="srLink"></a></div>
   </div></footer>
 
 <script>
@@ -207,37 +208,28 @@ footer .logo { display: inline-block; margin-bottom: 10px; }
 // PODEŠAVANJA – ovde upiši linkove kad ih budeš imao.
 // buy: link ka stranici za plaćanje (Payhip, Gumroad, PayPal…) za svaki slučaj i za paket.
 //      Ako je prazno, dugme vodi na odeljak "Kako kupiti" (poruka na Instagramu/TikToku).
-// social: zasebni nalozi za engleski i srpski.
+// Ovo je ENGLESKA stranica (Gumroad u evrima). Srpska je u sr/index.html.
 // =====================================================================
 const CONFIG = {
-  price: { single: { eur: 7, rsd: 820 }, bundle: { eur: 29, rsd: 3400 } },
+  price: { single: { eur: 7 }, bundle: { eur: 29 } },
   buy: { bundle: '', bank: '', museum: '', jewelry: '', casino: '', train: '', wedding: '' },
-  social: {
-    en: { instagram: '', tiktok: '' },
-    sr: { instagram: '', tiktok: '' },
-  },
+  social: { en: { instagram: '', tiktok: '' } },
   email: '',
 };
 
 const CASES = [
   { id: 'bank', emoji: '🏦',
-    en: { title: 'The Centennial Gold', tag: 'Bank vault robbery', teaser: 'A bank\'s 100th birthday party. A kilogram of gold on a velvet pedestal. One toast, four minutes, and an empty vault.' },
-    sr: { title: 'Stogodišnje zlato', tag: 'Pljačka bankarskog trezora', teaser: 'Proslava 100. rođendana banke. Kilogram zlata na postolju od somota. Jedna zdravica, četiri minuta i prazan trezor.' } },
+    en: { title: 'The Centennial Gold', tag: 'Bank vault robbery', teaser: 'A bank\'s 100th birthday party. A kilogram of gold on a velvet pedestal. One toast, four minutes, and an empty vault.' } },
   { id: 'museum', emoji: '🖼️',
-    en: { title: 'The Midnight Masterpiece', tag: 'Museum painting heist', teaser: 'Museum Night, a famous painting, and a frame that is suddenly very, very empty.' },
-    sr: { title: 'Ponoćno remek-delo', tag: 'Krađa slike iz muzeja', teaser: 'Noć muzeja, čuvena slika i ram koji je odjednom veoma, veoma prazan.' } },
+    en: { title: 'The Midnight Masterpiece', tag: 'Museum painting heist', teaser: 'Museum Night, a famous painting, and a frame that is suddenly very, very empty.' } },
   { id: 'jewelry', emoji: '💎',
-    en: { title: 'Diamonds at Closing Time', tag: 'Jewellery store theft', teaser: 'A private evening at a jewellery house. Forty-one diamonds on a velvet bust – and nobody has left the shop all night.' },
-    sr: { title: 'Dijamanti pred zatvaranje', tag: 'Krađa u zlatari', teaser: 'Privatno veče u zlatari. Četrdeset jedan dijamant na somotskoj bisti – a celo veče niko nije izašao iz radnje.' } },
+    en: { title: 'Diamonds at Closing Time', tag: 'Jewellery store theft', teaser: 'A private evening at a jewellery house. Forty-one diamonds on a velvet bust – and nobody has left the shop all night.' } },
   { id: 'casino', emoji: '🎰',
-    en: { title: 'The Last Chip', tag: 'Casino chip theft', teaser: 'A high-roller tournament, a tray of gold chips, and a dealer who swears she never blinked.' },
-    sr: { title: 'Poslednji žeton', tag: 'Krađa žetona u kazinu', teaser: 'Turnir velikih igrača, poslužavnik zlatnih žetona i krupijerka koja se kune da nije trepnula.' } },
+    en: { title: 'The Last Chip', tag: 'Casino chip theft', teaser: 'A high-roller tournament, a tray of gold chips, and a dealer who swears she never blinked.' } },
   { id: 'train', emoji: '🚂',
-    en: { title: 'Night Train to Vienna', tag: 'Luxury train robbery', teaser: 'A sleeper train, a locked safe in the dining car, and six passengers who all "slept like babies".' },
-    sr: { title: 'Noćni voz za Beč', tag: 'Pljačka u luksuznom vozu', teaser: 'Spavaća kola, zaključan sef u vagon-restoranu i šest putnika koji su svi „spavali kao bebe”.' } },
+    en: { title: 'Night Train to Vienna', tag: 'Luxury train robbery', teaser: 'A sleeper train, a locked safe in the dining car, and six passengers who all "slept like babies".' } },
   { id: 'wedding', emoji: '🏆',
-    en: { title: 'The Missing Wedding Cup', tag: 'Stolen trophy at a fancy wedding', teaser: 'The family\'s silver cup goes missing between the first dance and the cake. The best man has questions.' },
-    sr: { title: 'Nestali svadbeni pehar', tag: 'Ukraden pehar na otmenoj svadbi', teaser: 'Porodični srebrni pehar nestaje između prvog plesa i torte. Kum ima pitanja.' } },
+    en: { title: 'The Missing Wedding Cup', tag: 'Stolen trophy at a fancy wedding', teaser: 'The family\'s silver cup goes missing between the first dance and the cake. The best man has questions.' } },
 ];
 
 const T = {
@@ -246,7 +238,7 @@ const T = {
     heroTitle: 'One of you is <em>the thief.</em><br>Nobody knows who.',
     heroLead: 'Six crime scenes, one secret culprit, three rounds of evidence. Read the clues, catch the liar, vote – and find out if the thief got away.',
     ctaBundle: 'Get all 6 cases', ctaCases: 'See the cases',
-    f1: '👥 4–6 players', f2: '⏱ 60–90 minutes', f3: '📱 phones or 🖨 paper', f4: '🇬🇧 English · 🇷🇸 Srpski',
+    f1: '👥 4–6 players', f2: '⏱ 60–90 minutes', f3: '📱 phones or 🖨 paper', f4: '📩 instant download',
     howTitle: 'How it works', howSub: 'No app to install, no game master needed. Everybody plays – including the host.',
     steps: [
       ['Pick a case', 'Choose a heist and get your unlock code plus the printable kit.'],
@@ -259,10 +251,10 @@ const T = {
     casesTitle: 'The cases', casesSub: 'Each case is a complete game with a fixed solution and its own cast of 7 characters.',
     buyCase: 'Buy', perCase: 'per case',
     bundleStamp: 'BEST VALUE', bundleTitle: 'The complete collection – all 6 cases',
-    bundleList: ['6 complete heist mysteries', 'Play on phones or print the kits (A4 PDF)', 'English and Serbian versions included', 'Unlock codes for every case'],
-    was: (x) => x, save: (x) => `save ${x}`, buyBundle: 'Buy the bundle',
+    bundleList: ['6 complete heist mysteries', 'Play on phones or print the kits (A4 PDF)', 'Unlock codes for every case', 'Delivered instantly by email'],
+    was: (x) => x, save: (x) => `save ${x}`, buyBundle: 'Buy the bundle', payNote: 'Card · Apple Pay · instant email delivery',
     incTitle: 'What you get', incSub: 'Every case includes:',
-    inc: [['🔑', 'Unlock code', 'Opens the case in the web app on every phone at the table.'], ['🖨', 'Printable kit', 'A4 PDF with envelopes for every player, host guide and sealed solution.'], ['🎭', '7 characters', '4 core roles plus 2 optional ones for 5–6 players, and the victim.'], ['🧩', 'Fair puzzle', 'Every case is checked so it can be solved only by working together.'], ['🇷🇸', 'Two languages', 'Switch between English and Serbian at any moment.'], ['♾', 'Play anywhere', 'No account, no app store, no internet needed after the case opens.']],
+    inc: [['🔑', 'Unlock code', 'Opens the case in the web app on every phone at the table.'], ['🖨', 'Printable kit', 'A4 PDF with envelopes for every player, host guide and sealed solution.'], ['🎭', '7 characters', '4 core roles plus 2 optional ones for 5–6 players, and the victim.'], ['🧩', 'Fair puzzle', 'Every case is checked so it can be solved only by working together.'], ['📩', 'Instant delivery', 'Your code and PDF kit arrive by email right after payment.'], ['♾', 'Play anywhere', 'No account, no app store, no internet needed after the case opens.']],
     buyTitle: 'How to buy', buySub: 'Pay online and get your kit right away – or send us a message and we\'ll sort it out with you.',
     buyNote: 'After payment you receive the PDF kits and your unlock codes.',
     dmIg: 'Message us on Instagram', dmTt: 'Message us on TikTok', mail: 'Email us', soon: 'Our Instagram and TikTok are coming soon',
@@ -272,55 +264,18 @@ const T = {
       ['Can we play without phones?', 'Yes. Print the kit: every player gets envelopes for their character and each round. The host can play too.'],
       ['What if we are only 4?', 'Perfect. The two optional characters become a shared Case File that everyone reads.'],
       ['Can we play the same case twice?', 'Each case has one fixed solution, so it is best played once per group. That\'s why there are six.'],
-      ['Is it a murder mystery?', 'No murders – these are robberies. Suitable for ages 14+.'],
+      ['Is it a murder mystery?', 'No murders – these are robberies.'],
       ['How long does it take?', 'About 60–90 minutes: three rounds of 10 minutes, plus discussion and the final vote.'],
     ],
     footer: 'Mystery party games · © Velvet Alibi',
-  },
-  sr: {
-    haveCode: 'Imam kod →', kicker: 'Misterije pljački za druženje',
-    heroTitle: 'Jedno od vas je <em>lopov.</em><br>Niko ne zna ko.',
-    heroLead: 'Šest mesta zločina, jedan tajni krivac, tri runde dokaza. Čitajte tragove, uhvatite lažova, glasajte – i saznajte da li se lopov izvukao.',
-    ctaBundle: 'Uzmi svih 6 slučajeva', ctaCases: 'Pogledaj slučajeve',
-    f1: '👥 4–6 igrača', f2: '⏱ 60–90 minuta', f3: '📱 telefoni ili 🖨 papir', f4: '🇷🇸 Srpski · 🇬🇧 English',
-    howTitle: 'Kako se igra', howSub: 'Bez instaliranja aplikacije, bez voditelja igre. Svi igraju – i domaćin.',
-    steps: [
-      ['Izaberi slučaj', 'Izaberi pljačku i dobij kod za otključavanje i verziju za štampu.'],
-      ['Otvori svoj lik', 'Svako otvori igru na svom telefonu i dobije tajnu ulogu. Jedno od vas je to uradilo.'],
-      ['Tri runde dokaza', 'Na svakih 10 minuta otključavaju se novi tragovi: dnevnici, poruke, fotografije, alibiji. Pričajte, poredite, optužujte.'],
-      ['Glasanje i otkrivanje', 'Svi tajno glasaju. Onda jedan telefon otvori rešenje: da li ste uhvatili lopova?'],
-    ],
-    evTitle: 'Dokazi kao pravi', evSub: 'Dnevnici vrata, izjave, snimci ekrana poruka, računi, prenosi uživo i planovi zgrada – napravljeni da se oko njih svađate.',
-    ev: [['Izjava', 'IZJAVA', '„Celo veče sam bio u kuhinji. Kuvar može da potvrdi. Dobro – kuvar je bio u podrumu.”'], ['Papirić', '', 'SEF = 0000 ?!\npromeniti šifru!!\nkupiti mleko'], ['Dnevnik vrata', '', '']],
-    casesTitle: 'Slučajevi', casesSub: 'Svaki slučaj je cela igra sa jednim rešenjem i sopstvenom postavom od 7 likova.',
-    buyCase: 'Kupi', perCase: 'po slučaju',
-    bundleStamp: 'NAJBOLJA PONUDA', bundleTitle: 'Kompletna kolekcija – svih 6 slučajeva',
-    bundleList: ['6 kompletnih misterija pljački', 'Igra na telefonima ili odštampani kompleti (A4 PDF)', 'Srpska i engleska verzija uključene', 'Kodovi za otključavanje za svaki slučaj'],
-    was: (x) => x, save: (x) => `ušteda ${x}`, buyBundle: 'Kupi paket',
-    incTitle: 'Šta dobijaš', incSub: 'Svaki slučaj sadrži:',
-    inc: [['🔑', 'Kod za otključavanje', 'Otvara slučaj u veb-aplikaciji na svakom telefonu za stolom.'], ['🖨', 'Verzija za štampu', 'A4 PDF sa kovertama za svakog igrača, uputstvom za domaćina i zapečaćenim rešenjem.'], ['🎭', '7 likova', '4 osnovne uloge i 2 dodatne za 5–6 igrača, plus žrtva.'], ['🧩', 'Fer zagonetka', 'Svaki slučaj je proveren da se može rešiti samo zajedno.'], ['🇬🇧', 'Dva jezika', 'Prebaci između srpskog i engleskog u bilo kom trenutku.'], ['♾', 'Igraj bilo gde', 'Bez naloga, bez prodavnice aplikacija, bez interneta kad se slučaj otvori.']],
-    buyTitle: 'Kako kupiti', buySub: 'Plati onlajn i odmah dobij komplet – ili nam pošalji poruku i dogovorićemo se.',
-    buyNote: 'Posle uplate dobijaš PDF komplete i kodove za otključavanje.',
-    dmIg: 'Piši nam na Instagramu', dmTt: 'Piši nam na TikToku', mail: 'Pošalji mejl', soon: 'Instagram i TikTok stižu uskoro',
-    faqTitle: 'Pitanja',
-    faq: [
-      ['Da li treba nešto da instaliramo?', 'Ne. Igra radi u pregledaču na telefonu. Svi otvore isti link i ukucaju isti kod.'],
-      ['Možemo li da igramo bez telefona?', 'Da. Odštampajte komplet: svaki igrač dobija koverte za svoj lik i za svaku rundu. I domaćin igra.'],
-      ['Šta ako nas je samo četvoro?', 'Savršeno. Dva dodatna lika postaju zajednički Dosije koji svi čitaju.'],
-      ['Možemo li isti slučaj da igramo dvaput?', 'Svaki slučaj ima jedno rešenje, pa ga je najbolje igrati jednom po društvu. Zato ih ima šest.'],
-      ['Da li je ovo misterija ubistva?', 'Bez ubistava – ovo su pljačke. Pogodno za uzrast 14+.'],
-      ['Koliko traje?', 'Oko 60–90 minuta: tri runde po 10 minuta, plus diskusija i završno glasanje.'],
-    ],
-    footer: 'Misterije za druženje · © Velvet Alibi',
+    srLink: '🇷🇸 Igraš na srpskom? Srpska verzija →',
   },
 };
 
 const ROOT = document.documentElement.dataset.root || './';
-let lang = new URLSearchParams(location.search).get('lang') || document.documentElement.dataset.lang || 'en';
-if (!T[lang]) lang = 'en';
+const lang = 'en';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (p) => (lang === 'sr' ? `${p.rsd.toLocaleString('sr-RS')} din` : `${p.eur} €`);
-const moneyAlt = (p) => (lang === 'sr' ? `${p.eur} €` : `${p.rsd.toLocaleString('sr-RS')} RSD`);
+const money = (p) => `${p.eur} €`;
 
 function socials() {
   const s = CONFIG.social[lang];
@@ -335,7 +290,6 @@ const buyHref = (id) => CONFIG.buy[id] || '#buy';
 function render() {
   const L = T[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('[data-t]').forEach((el) => {
     const v = L[el.dataset.t];
     if (typeof v !== 'string') return;
@@ -359,13 +313,13 @@ function render() {
   }).join('');
 
   const single = CONFIG.price.single, bundle = CONFIG.price.bundle;
-  const full = { eur: single.eur * 6, rsd: single.rsd * 6 };
-  const saved = { eur: full.eur - bundle.eur, rsd: full.rsd - bundle.rsd };
+  const full = { eur: single.eur * 6 };
+  const saved = { eur: full.eur - bundle.eur };
   document.getElementById('bundle-list').innerHTML = L.bundleList.map((x) => `<li>${esc(x)}</li>`).join('');
   document.getElementById('bundle-was').textContent = money(full);
   document.getElementById('bundle-save').textContent = L.save(money(saved));
   document.getElementById('bundle-price').textContent = money(bundle);
-  document.getElementById('bundle-alt').textContent = `≈ ${moneyAlt(bundle)}`;
+  document.getElementById('bundle-alt').textContent = L.payNote;
   const bb = document.getElementById('bundle-buy');
   bb.href = buyHref('bundle'); if (CONFIG.buy.bundle) { bb.target = '_blank'; bb.rel = 'noopener'; }
 
@@ -380,10 +334,6 @@ function render() {
   document.getElementById('faq-list').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   document.getElementById('footer-contact').innerHTML = CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : '';
 }
-document.querySelector('.lang').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-lang]'); if (!b) return;
-  lang = b.dataset.lang; render();
-});
 render();
 </script>
 </body>

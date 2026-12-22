@@ -5,7 +5,8 @@ const QR = require('qrcode');
 const { chromium } = require('playwright');
 
 const SP = process.env.SP; // folder holding promo/case.html and out/*.pdf
-const OUT = path.join(SP, 'out/gumroad');
+const LANG = process.env.GR_LANG === 'sr' ? 'sr' : 'en';
+const OUT = path.join(SP, `out/gumroad-${LANG}`);
 const src = fs.readFileSync(path.join(SP, 'promo/case.html'), 'utf8');
 const EMB = new Function('return ' + src.match(/const EMB = (\{[\s\S]*?\n\});/)[1])();
 const CASES = new Function('return ' + src.match(/const C = (\{[\s\S]*?\n\})\[id\];/)[1])();
@@ -34,16 +35,16 @@ function cover(c, w, h) {
   .meta{font:600 ${sq ? 18 : 22}px Inter;color:#a39780;margin-top:${sq ? 14 : 26}px}</style></head><body>
   <div class="bg"></div><div class="blinds"></div>
   <div class="wrap"><svg class="emb" viewBox="0 0 200 200" width="${sq ? 190 : 330}" height="${sq ? 190 : 330}">${c.emb}</svg>
-  <div><div class="logo">VELVET ALIBI</div><div class="num">${c.num}</div><div class="t">${c.title}</div><div class="g">${c.tag}</div><div class="meta">4–6 players · EN + SR · phone or print</div></div></div>
+  <div><div class="logo">VELVET ALIBI</div><div class="num">${c.num}</div><div class="t">${c.title}</div><div class="g">${c.tag}</div><div class="meta">${c.meta}</div></div></div>
   <div class="vig"></div></body></html>`;
 }
 
-function card(c, code, qr) {
+function card(c, code, qr, lang) {
   const half = (lang) => {
     const en = lang === 'en';
     const L = c[lang];
     return `<section>
-      <div class="lang">${en ? 'ENGLISH' : 'SRPSKI'}</div>
+      <div class="lang">${en ? 'ENGLISH EDITION' : 'SRPSKO IZDANJE'}</div>
       <h2>${en ? 'Your unlock code' : 'Tvoj kod za otključavanje'}</h2>
       <div class="code">${code}</div>
       <ol>${(en ? [
@@ -72,14 +73,17 @@ function card(c, code, qr) {
   .code{font:700 34px 'Special Elite';letter-spacing:4px;color:#f1c86a;border:2px solid #d6a84a;border-radius:10px;padding:10px 16px;display:inline-block;margin:10px 0 8px;text-shadow:0 0 14px rgba(241,200,106,.35)}
   ol{margin:6px 0 0 20px;font:400 13.5px/1.55 Inter} li{margin:3px 0} b{color:#f1c86a;font-weight:600}
   .note{font:600 12px Inter;color:#a39780;margin-top:8px}
-  footer{margin-top:auto;font:600 11px Inter;color:#6f6553;text-align:center}</style></head><body>
+  footer{margin-top:auto;font:600 11px Inter;color:#6f6553;text-align:center}
+  section{padding:16mm 0 12mm;border-bottom:0} h2{font-size:32px} .lang{font-size:13px}
+  .code{font-size:50px;padding:16px 26px;margin:16px 0 18px} ol{font-size:18px;line-height:1.75;margin-left:24px} li{margin:8px 0} .note{font-size:15px;margin-top:18px}
+  header img{width:44mm;height:44mm}</style></head><body>
   <div class="bg"></div><div class="blinds"></div>
   <div class="page">
     <header><svg class="emb" viewBox="0 0 200 200" width="70" height="70">${c.emb}</svg>
-      <div><div class="logo">VELVET ALIBI</div><div class="t">${strip(c.en[2])}</div><div class="s">${strip(c.sr[2])} · ${c.num}</div></div>
+      <div><div class="logo">VELVET ALIBI</div><div class="t">${strip(c[lang][2])}</div><div class="s">${c.num}</div></div>
       <img src="${qr}"></header>
-    ${half('en')}${half('sr')}
-    <footer>START HERE · POČNI OVDE · © Velvet Alibi</footer>
+    ${half(lang)}
+    <footer>${lang === 'en' ? 'START HERE' : 'POČNI OVDE'} · © Velvet Alibi</footer>
   </div></body></html>`;
 }
 
@@ -93,18 +97,18 @@ function card(c, code, qr) {
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: file });
   };
-  const qr = await QR.toDataURL(PLAY, { margin: 1, width: 400 });
+  const qr = await QR.toDataURL(PLAY + '?lang=' + LANG, { margin: 1, width: 400 });
   for (let i = 0; i < ORDER.length; i++) {
     const id = ORDER[i], C = CASES[id];
     const dir = path.join(OUT, `0${i + 1}-${SLUG[id]}`);
     fs.mkdirSync(dir, { recursive: true });
-    const c = { acc: C.acc, emb: EMB[id], num: `CASE #0${C.n}`, title: C.en[2], tag: C.en[0], en: C.en, sr: C.sr };
+    const c = { acc: C.acc, emb: EMB[id], num: `${LANG === 'en' ? 'CASE' : 'SLUČAJ'} #0${C.n}`, title: C[LANG][2], tag: C[LANG][0], en: C.en, sr: C.sr, meta: LANG === 'en' ? '4–6 players · phone or print' : '4–6 igrača · telefon ili štampa' };
     await shot(cover(c, 1280, 720), 1280, 720, path.join(dir, 'cover-1280x720.png'));
     await shot(cover(c, 600, 600), 600, 600, path.join(dir, 'thumbnail-600x600.png'));
-    await p.setContent(card(c, CODES[id], qr), { waitUntil: 'networkidle' });
+    await p.setContent(card(c, CODES[id], qr, LANG), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.pdf({ path: path.join(dir, `START-HERE-${SLUG[id]}.pdf`), format: 'A4', printBackground: true });
-    for (const l of ['en', 'sr']) fs.copyFileSync(path.join(SP, `out/${SLUG[id]}-print-kit-${l}.pdf`), path.join(dir, `${SLUG[id]}-print-kit-${l}.pdf`));
+    await p.pdf({ path: path.join(dir, `${LANG === 'en' ? 'START-HERE' : 'POCNI-OVDE'}-${SLUG[id]}-${LANG}.pdf`), format: 'A4', printBackground: true });
+    fs.copyFileSync(path.join(SP, `out/${SLUG[id]}-print-kit-${LANG}.pdf`), path.join(dir, `${SLUG[id]}-print-kit-${LANG}.pdf`));
     console.log('ok', id);
   }
   // bundle cover
@@ -119,7 +123,7 @@ function card(c, code, qr) {
     .icons svg *{stroke:var(--acc)}
     .t{font:900 ${sq ? 46 : 66}px/1.05 'Playfair Display'} .logo{font-size:${sq ? 22 : 28}px}
     .g{font:600 ${sq ? 19 : 26}px Inter;color:#a39780}</style></head><body><div class="bg"></div><div class="blinds"></div>
-    <div class="wrap"><div class="logo">VELVET ALIBI</div><div class="t">The Complete Collection</div><div class="icons">${grid.replaceAll('SZ', sz)}</div><div class="g">6 heist mysteries · 4–6 players · EN + SR</div></div><div class="vig"></div></body></html>`;
+    <div class="wrap"><div class="logo">VELVET ALIBI</div><div class="t">${LANG === 'en' ? 'The Complete Collection' : 'Kompletna kolekcija'}</div><div class="icons">${grid.replaceAll('SZ', sz)}</div><div class="g">${LANG === 'en' ? '6 heist mysteries · 4–6 players' : '6 detektivskih igara · 4–6 igrača · na srpskom'}</div></div><div class="vig"></div></body></html>`;
   };
   await shot(bundle(1280, 720), 1280, 720, path.join(dir, 'cover-1280x720.png'));
   await shot(bundle(600, 600), 600, 600, path.join(dir, 'thumbnail-600x600.png'));
