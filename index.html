@@ -211,7 +211,7 @@ footer .logo { display: inline-block; margin-bottom: 10px; }
 // Ovo je ENGLESKA stranica (Gumroad u evrima). Srpska je u sr/index.html.
 // =====================================================================
 const CONFIG = {
-  price: { single: { eur: 7 }, bundle: { eur: 29 } },
+  price: { single: { eur: 9.99 }, bundle: { eur: 29.99 } },
   buy: { bundle: 'https://nargiro.gumroad.com/l/complete-collection', bank: 'https://nargiro.gumroad.com/l/centennial-gold', museum: 'https://nargiro.gumroad.com/l/midnight-masterpiece', jewelry: 'https://nargiro.gumroad.com/l/diamonds-at-closing-time', casino: 'https://nargiro.gumroad.com/l/the-last-chip', train: 'https://nargiro.gumroad.com/l/night-train-to-vienna', wedding: 'https://nargiro.gumroad.com/l/missing-wedding-cup' },
   social: { en: { instagram: '', tiktok: '' } },
   email: '',
@@ -275,7 +275,7 @@ const T = {
 const ROOT = document.documentElement.dataset.root || './';
 const lang = 'en';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (p) => `${p.eur} €`;
+const money = (p) => `${p.eur.toFixed(2)} €`;
 
 function socials() {
   const s = CONFIG.social[lang];
