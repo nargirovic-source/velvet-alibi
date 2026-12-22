@@ -180,8 +180,33 @@ def case_video():
     return 14, ev
 
 
+
+def shorts(kind):
+    ev = []
+    if kind == 'secret':
+        ev += [(.1, whoosh(.5), .5), (1.08, thud(1.1), 1.0), (2.7, whoosh(.6), .7)]
+        ev += [(3.02 + i * .15, tick(), 1.0) for i in range(6)]
+        ev += [(4.6, shimmer(1.0), .8), (5.58, thud(1.4), 1.1), (6.3, whoosh(.5), .5), (8.3, sting(2.5), 1.0), (9.2, ding(), .8)]
+        return 12, ev
+    if kind == 'thief':
+        ev += [(.2, tick(), 1.0), (.25, whoosh(.5), .5)] + typing(.5, 1.4, 18)
+        ev += [(3.28, thud(1.3), 1.1), (4.0, whoosh(.4), .5)]
+        ev += [(6.2, tick(), 1.0), (7.1, tick(), 1.0), (8.0, tick(), 1.0), (8.88, thud(1.1), 1.0)]
+        ev += [(10.4, sting(2.5), 1.0), (11.3, ding(), .8)]
+        return 13, ev
+    if kind == 'pq':
+        ev += [(.13, thud(.7), .9), (.5, whoosh(.6), .6), (2.6, whoosh(.6), .8), (3.25, paper(), 1.1)]
+        ev += typing(3.3, 1.1, 14) + typing(4.6, 1.6, 20) + typing(6.2, .9, 11)
+        ev += [(8.35, whoosh(.5), .6), (8.45, thud(.6), .7), (9.4, ding(), .8)]
+        return 12, ev
+    if kind == 'pa':
+        ev += [(.08, thud(.7), .9), (.3, paper(), 1.0), (1.6, scribble(.75), 1.1), (2.28, thud(1.0), 1.0), (2.9, whoosh(.5), .6)]
+        ev += [(7.1, sting(2.5), .9), (8.3, ding(), .8)]
+        return 10, ev
+
+
 if __name__ == '__main__':
     kind, out = sys.argv[1], sys.argv[2]
-    total, ev = main_promo() if kind == 'main' else case_video()
+    total, ev = main_promo() if kind == 'main' else case_video() if kind == 'case' else shorts(kind)
     render(total, ev, out)
     print('wrote', out)

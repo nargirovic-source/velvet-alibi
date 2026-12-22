@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+:root { --ink:#ece3cf; --muted:#a39780; --gold:#d6a84a; --gold2:#f1c86a; --red:#d2412f; --acc:#d6a84a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0b0a08; color:var(--ink); font-family:Inter, sans-serif; }
+.bg { position:absolute; inset:-80px; background:
+  radial-gradient(ellipse 60% 36% at 50% 36%, color-mix(in srgb, var(--acc) 24%, transparent), transparent 70%),
+  radial-gradient(ellipse 80% 50% at 50% 110%, rgba(150,30,20,.22), transparent 70%), #0b0a08; }
+.blinds { position:absolute; inset:0; background:repeating-linear-gradient(-28deg, rgba(0,0,0,0) 0 70px, rgba(0,0,0,.22) 70px 120px); }
+.grain { position:absolute; inset:0; opacity:.16; }
+.vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 65% at 50% 45%, transparent 55%, rgba(0,0,0,.85)); pointer-events:none; }
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 90px; text-align:center; opacity:0; }
+.h1 { font:900 112px/1.06 'Playfair Display'; }
+.h1.red { color:var(--red); text-shadow:0 0 50px rgba(210,65,47,.5); margin-top:26px; }
+.h2 { font:800 58px/1.18 Inter; }
+.h2 em { font-style:normal; color:var(--gold2); }
+.small { font:600 34px/1.35 Inter; color:var(--muted); }
+.tagline { font:700 30px 'Special Elite'; letter-spacing:6px; color:var(--acc); text-transform:uppercase; border:3px solid var(--acc); border-radius:8px; padding:12px 24px; transform:rotate(-3deg); }
+
+/* phones grid */
+.phones { display:grid; grid-template-columns:repeat(3, 250px); gap:44px 40px; margin:54px 0 40px; }
+.ph { width:250px; height:470px; border-radius:40px; background:#14110d; border:9px solid #2a241b; box-shadow:0 24px 60px rgba(0,0,0,.7), 0 0 0 2px #4a3f2e; position:relative; overflow:hidden; padding:40px 18px; }
+.ph .nt { position:absolute; top:10px; left:50%; width:70px; height:18px; margin-left:-35px; background:#000; border-radius:10px; }
+.ph .lg { font:700 13px 'Special Elite'; letter-spacing:3px; color:var(--gold2); }
+.ph .lb { font:700 12px Inter; letter-spacing:2px; color:var(--muted); margin-top:26px; text-transform:uppercase; }
+.ph .q { font:900 130px/1 'Playfair Display'; color:var(--gold); margin-top:30px; }
+.ph .ln { height:12px; border-radius:6px; background:#3a3226; margin:16px auto 0; filter:blur(1.5px); }
+.ph .red { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, #7a1d14, #2a0b08 75%); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+.ph .red b { font:900 46px/1.05 'Playfair Display'; color:#fff; text-shadow:0 0 30px rgba(255,80,60,.8); padding:0 10px; }
+.ph .red span { font:800 20px Inter; letter-spacing:3px; color:#ffb4a8; margin-top:18px; text-transform:uppercase; }
+
+/* reply bubble */
+.bubble { background:#f4f1ea; color:#1a1712; border-radius:34px; padding:34px 44px 40px; text-align:left; max-width:860px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+.bubble .rp { font:600 28px Inter; color:#8a8172; display:flex; align-items:center; gap:14px; }
+.bubble .rp i { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#d6a84a,#8a2a1e); display:inline-block; }
+.bubble .tx { font:800 60px/1.15 Inter; margin-top:16px; }
+.rows { display:flex; flex-direction:column; gap:30px; width:880px; text-align:left; }
+.row { display:flex; align-items:center; gap:30px; font:700 46px/1.2 Inter; }
+.row .n { flex:none; width:84px; height:84px; border-radius:50%; border:4px solid var(--gold); color:var(--gold2); font:700 44px 'Special Elite'; display:flex; align-items:center; justify-content:center; }
+
+/* paper */
+.paper { width:900px; background:#efe6cf; color:#2b2418; border-radius:8px; padding:42px 48px 46px; box-shadow:0 18px 50px rgba(0,0,0,.65); font:42px/1.42 'Special Elite', monospace; text-align:left; transform:rotate(-1.2deg); position:relative; }
+.paper h4 { font:700 24px Inter; letter-spacing:5px; color:#8a2a1e; margin-bottom:18px; }
+.paper .ln2 { margin-top:26px; }
+.paper .who { display:block; font:800 24px Inter; letter-spacing:4px; color:#6b5d45; margin-bottom:4px; text-transform:uppercase; }
+.paper .ev { margin-top:26px; padding-top:22px; border-top:2px dashed #b8a985; color:#5a2018; }
+.paper svg.ring { position:absolute; overflow:visible; pointer-events:none; }
+.stampL { position:absolute; right:30px; top:-40px; font:700 64px 'Special Elite'; color:var(--red); border:7px solid var(--red); border-radius:10px; padding:4px 20px; transform:rotate(9deg); background:rgba(239,230,207,.6); }
+.ask { font:900 84px/1.08 'Playfair Display'; margin-top:70px; }
+.pill { margin-top:36px; font:800 38px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:99px; padding:20px 44px; }
+.answer { font:800 60px/1.2 Inter; margin-top:70px; max-width:900px; }
+.answer b { color:var(--gold2); }
+
+/* end */
+.big { font:700 100px/1 'Special Elite'; letter-spacing:12px; color:var(--gold2); text-shadow:0 0 40px rgba(241,200,106,.55); }
+.rule { width:520px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:40px auto; }
+.cta { margin-top:56px; font:800 50px Inter; color:#1b150a; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:26px; padding:32px 60px; box-shadow:0 18px 60px rgba(214,168,74,.35); }
+.cta2 { margin-top:30px; font:600 34px Inter; color:var(--muted); }
+.foot { position:absolute; bottom:300px; left:0; right:0; text-align:center; font:600 28px Inter; color:#6f6553; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="blinds"></div>
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div id="root"></div>
+<div class="vig"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') === 'sr' ? 'sr' : 'en';
+const kind = q.get('kind') || 'secret';
+const pz = q.get('p') || 'A';
+const S = (en, sr) => (lang === 'sr' ? sr : en);
+const root = document.getElementById('root');
+const $ = id => document.getElementById(id);
+
+const END = (cta, cta2, sub) => `
+  <section class="scene" id="end">
+    <div class="big" id="logo">VELVET<br>ALIBI</div><div class="rule" id="rule"></div>
+    <div class="small" id="esub">${sub}</div>
+    <div class="cta" id="cta">${cta}</div>
+    <div class="cta2" id="cta2">${cta2}</div>
+  </section>`;
+const COMMENT = S('Comment CASE and I\'ll send the link', 'Napiši SLUČAJ i šaljem ti link');
+
+const PUZ = {
+  A: { acc: '#c9a27a', n: 1,
+    hook: S('The power went out at 23:10.<br><em>Who is lying?</em>', 'Struja je nestala u 23:10.<br><em>Ko laže?</em>'),
+    fact: S('Museum night. At 23:10 the power goes out.', 'Noć muzeja. U 23:10 nestaje struja.'),
+    who: S('The guard', 'Čuvar'),
+    quote: S('“I looked at the electric wall clock. It was exactly 23:25 when the thief ran past.”', '„Pogledao sam električni sat na zidu. Bilo je tačno 23:25 kad je lopov protrčao.”'),
+    ev: '',
+    ans: S('No power = the electric clock <b>stopped at 23:10</b>. He couldn’t have read 23:25.', 'Bez struje je električni sat <b>stao u 23:10</b>. Nije mogao da vidi 23:25.'),
+    kase: S('The Midnight Masterpiece', 'Ponoćno remek-delo') },
+  B: { acc: '#b48ad8', n: 2,
+    hook: S('He slept all night.<br><em>Or did he?</em>', 'Spavao je celu noć.<br><em>Ili nije?</em>'),
+    fact: S('Night train. The sleeper car has compartments 1 to 8.', 'Noćni voz. Spavaća kola imaju kupee od 1 do 8.'),
+    who: S('The passenger', 'Putnik'),
+    quote: S('“I slept in compartment 9 the whole night. I didn’t hear a thing.”', '„Spavao sam u kupeu 9 celu noć. Ništa nisam čuo.”'),
+    ev: '',
+    ans: S('<b>There is no compartment 9.</b> So where was he?', '<b>Kupe 9 ne postoji.</b> Pa gde je onda bio?'),
+    kase: S('Night Train to Vienna', 'Noćni voz za Beč') },
+  C: { acc: '#8fc4e0', n: 3,
+    hook: S('Nobody left the shop.<br><em>Who is lying?</em>', 'Niko nije izašao iz radnje.<br><em>Ko laže?</em>'),
+    fact: S('Detective: “Some stones are missing from the necklace.”', 'Detektiv: „Sa ogrlice nedostaje nekoliko kamenova.”'),
+    who: S('A guest', 'Gošća'),
+    quote: S('“I have no idea where the 41 diamonds went!”', '„Nemam pojma gde je nestao 41 dijamant!”'),
+    ev: '',
+    ans: S('<b>Nobody told her how many</b> stones were missing.', '<b>Niko joj nije rekao koliko</b> kamenova nedostaje.'),
+    kase: S('Diamonds at Closing Time', 'Dijamanti pred zatvaranje') },
+  D: { acc: '#e3a6b4', n: 4,
+    hook: S('He has an alibi.<br><em>Check his photos.</em>', 'Ima alibi.<br><em>Pogledaj mu slike.</em>'),
+    fact: S('Wedding. The first dance starts at 22:00.', 'Svadba. Prvi ples počinje u 22:00.'),
+    who: S('A guest', 'Gost'),
+    quote: S('“I was taking photos through the whole first dance.”', '„Slikao sam ceo prvi ples.”'),
+    ev: S('Last photo on his phone: 20:02', 'Poslednja slika na njegovom telefonu: 20:02'),
+    ans: S('His last photo is from <b>20:02</b>. Not one from the first dance.', 'Poslednja slika je iz <b>20:02</b>. Nijedna sa prvog plesa.'),
+    kase: S('The Missing Wedding Cup', 'Nestali svadbeni pehar') },
+};
+
+let TOTAL = 12, build;
+const ms = s => s * 1000;
+const anim = (el, kf, start, dur, easing = 'cubic-bezier(.2,.8,.2,1)') => (typeof el === 'string' ? $(el) : el).animate(kf, { delay: ms(start), duration: ms(dur), fill: 'both', easing });
+const span = (k, a, b, f = .3) => $(k).animate([
+  { opacity: 0, offset: 0 }, { opacity: 0, offset: a / TOTAL }, { opacity: 1, offset: (a + f) / TOTAL },
+  { opacity: 1, offset: (b - f) / TOTAL }, { opacity: b >= TOTAL ? 1 : 0, offset: Math.min(1, b / TOTAL) }, { opacity: b >= TOTAL ? 1 : 0, offset: 1 }], { duration: ms(TOTAL), fill: 'both' });
+const pop = (el, start, from = 'translateY(50px) scale(.96)', dur = .5) => anim(el, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], start, dur);
+const slam = (el, start, rot = '0deg') => anim(el, [
+  { opacity: 0, transform: `scale(1.9) rotate(${rot})` }, { opacity: 1, transform: `scale(.94) rotate(${rot})`, offset: .7 }, { opacity: 1, transform: `scale(1) rotate(${rot})` }], start, .35, 'ease-out');
+const endAnim = t0 => {
+  span('end', t0, TOTAL, .25);
+  anim('logo', [{ opacity: 0, letterSpacing: '36px', filter: 'blur(12px)' }, { opacity: 1, letterSpacing: '12px', filter: 'blur(0)' }], t0 + .05, .7);
+  anim('rule', [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], t0 + .4, .4);
+  pop('esub', t0 + .5, 'translateY(20px)', .35);
+  pop('cta', t0 + .8, 'scale(.6)', .4);
+  pop('cta2', t0 + 1.1, 'translateY(16px)', .3);
+};
+
+if (kind === 'secret') {
+  TOTAL = 12;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="h1" id="a1">${S('Everyone got<br>a secret.', 'Svi su dobili<br>tajnu.')}</div><div class="h1 red" id="a2">${S('Only one<br>is guilty.', 'Samo jedan<br>je kriv.')}</div></section>
+  <section class="scene" id="s2">
+    <div class="h2" id="cap">${S('6 friends. <em>6 phones.</em>', '6 drugara. <em>6 telefona.</em>')}</div>
+    <div class="phones">${[0, 1, 2, 3, 4, 5].map(i => `<div class="ph" id="p${i}"><div class="nt"></div><div class="lg">VELVET ALIBI</div><div class="lb">${S('Secret role', 'Tajna uloga')}</div><div class="q">?</div><div class="ln" style="width:80%"></div><div class="ln" style="width:62%"></div>${i === 4 ? `<div class="red" id="redp"><b>${S('YOU DID IT.', 'TI SI KRIV.')}</b><span>${S('Now lie.', 'Sad laži.')}</span></div>` : ''}</div>`).join('')}</div>
+    <div class="h2" id="only">${S('Only the thief knows.', 'Samo lopov zna.')}</div>
+  </section>
+  ${END(S('Send this to your group', 'Pošalji ovo ekipi'), COMMENT, S('6 heist mysteries · 4–6 players<br>played on your own phones', '6 misterija pljački · 4–6 igrača<br>igra se na vašim telefonima'))}`;
+  build = () => {
+    span('s1', 0, 2.8, .15); pop('a1', .1, 'translateY(30px)', .45); slam('a2', 1.1);
+    span('s2', 2.8, 8.4); pop('cap', 2.85, 'translateY(20px)', .4);
+    for (let i = 0; i < 6; i++) pop('p' + i, 3.0 + i * .15, 'translateY(80px) scale(.9)', .45);
+    anim('redp', [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(1)' }], 5.6, .3, 'ease-out');
+    anim('p4', [{ boxShadow: '0 24px 60px rgba(0,0,0,.7), 0 0 0 2px #4a3f2e' }, { boxShadow: '0 0 80px rgba(210,65,47,.9), 0 0 0 4px #d2412f' }], 5.6, .4);
+    for (const i of [0, 1, 2, 3, 5]) anim($('p' + i).querySelector('.q'), [{ opacity: 1 }, { opacity: .25 }], 5.8, .5);
+    pop('only', 6.3, 'translateY(20px)', .4);
+    endAnim(8.4);
+  };
+}
+
+if (kind === 'thief') {
+  TOTAL = 13;
+  root.innerHTML = `
+  <section class="scene" id="s1"><div class="bubble" id="bub"><div class="rp"><i></i>${S('Reply to a comment', 'Odgovor na komentar')}</div><div class="tx">${S('Does the thief know they’re the thief?', 'Da li lopov zna da je lopov?')}</div></div></section>
+  <section class="scene" id="s2"><div class="h1" id="yes" style="font-size:220px;color:var(--gold2)">${S('YES.', 'ZNA.')}</div><div class="h2" id="fun" style="margin-top:30px">${S('That’s the fun.', 'U tome je fora.')}</div></section>
+  <section class="scene" id="s3">
+    <div class="rows">
+      <div class="row" id="r1"><div class="n">1</div><div>${S('The thief gets a secret story to stick to.', 'Lopov dobija tajnu priču koje mora da se drži.')}</div></div>
+      <div class="row" id="r2"><div class="n">2</div><div>${S('Everyone else gets evidence.', 'Svi ostali dobijaju dokaze.')}</div></div>
+      <div class="row" id="r3"><div class="n">3</div><div>${S('3 rounds. 1 secret vote.', '3 runde. 1 tajno glasanje.')}</div></div>
+    </div>
+    <div class="h1 red" id="lie" style="font-size:92px;margin-top:80px">${S('Can they lie<br>to your face?', 'Može li da te<br>slaže u lice?')}</div>
+  </section>
+  ${END(COMMENT, S('7 € per case · 4–6 players · EN + SR', '7 € po slučaju · 4–6 igrača · srpski i engleski'), S('6 heist mysteries<br>played on your own phones', '6 misterija pljački<br>igra se na vašim telefonima'))}`;
+  build = () => {
+    span('s1', 0, 3.2, .15); pop('bub', .2, 'translateY(60px) scale(.9)', .5);
+    span('s2', 3.2, 6.1, .2); slam('yes', 3.3); pop('fun', 4.0, 'translateY(20px)', .4);
+    span('s3', 6.1, 10.5); pop('r1', 6.2, 'translateX(-60px)', .45); pop('r2', 7.1, 'translateX(-60px)', .45); pop('r3', 8.0, 'translateX(-60px)', .45); slam('lie', 8.9);
+    endAnim(10.5);
+  };
+}
+
+if (kind === 'pq' || kind === 'pa') {
+  const P = PUZ[pz];
+  document.documentElement.style.setProperty('--acc', P.acc);
+  const tag = S(`Spot the lie · #${P.n}`, `Ko laže? · #${P.n}`);
+  const paper = `<div class="paper" id="paper"><h4>${S('CASE NOTE', 'BELEŠKA')} · #${P.n}</h4>
+      <div id="l1">${P.fact}</div>
+      <div class="ln2" id="l2"><span class="who">${P.who}</span>${P.quote}</div>
+      ${P.ev ? `<div class="ev" id="l3">${P.ev}</div>` : ''}
+      ${kind === 'pa' ? `<svg class="ring" id="ringsvg"><path id="ring" fill="none" stroke="#d2412f" stroke-width="8" stroke-linecap="round"/></svg><div class="stampL" id="stampL">${S('LIE', 'LAŽ')}</div>` : ''}
+    </div>`;
+  if (kind === 'pq') {
+    TOTAL = 12;
+    root.innerHTML = `
+    <section class="scene" id="s1"><div class="tagline" id="tag">${tag}</div><div class="h2" id="hook" style="font:900 96px/1.08 'Playfair Display';margin-top:60px">${P.hook}</div></section>
+    <section class="scene" id="s2">${paper}
+      <div class="ask" id="ask">${S('Who’s lying –<br>and how do you know?', 'Ko laže –<br>i kako znaš?')}</div>
+      <div class="pill" id="pill">${S('Answer in part 2 · comment your guess', 'Odgovor u 2. delu · napiši svoj odgovor')}</div>
+    </section>
+    <div class="foot" id="foot">${S('Mini puzzle · Velvet Alibi', 'Mini zagonetka · Velvet Alibi')}</div>`;
+    build = () => {
+      span('s1', 0, 2.7, .15); slam('tag', .15, '-3deg'); pop('hook', .5, 'translateY(40px)', .5);
+      span('s2', 2.7, TOTAL, .25);
+      anim('paper', [{ opacity: 0, transform: 'translateY(-300px) rotate(-10deg)' }, { opacity: 1, transform: 'rotate(-1.2deg)' }], 2.8, .55);
+      pop('l1', 3.3, 'translateX(-30px)', .4); pop('l2', 4.6, 'translateX(-30px)', .4); if (P.ev) pop('l3', 6.2, 'translateX(-30px)', .4);
+      pop('ask', 8.4, 'translateY(40px)', .5); pop('pill', 9.4, 'scale(.7)', .4);
+      span('foot', 2.7, TOTAL, .3);
+    };
+  } else {
+    TOTAL = 10;
+    root.innerHTML = `
+    <section class="scene" id="s1"><div class="tagline" id="tag" style="margin-bottom:60px">${tag} · ${S('answer', 'odgovor')}</div>${paper}
+      <div class="answer" id="ans">${P.ans}</div></section>
+    <section class="scene" id="s3">
+      <div class="small" id="w1">${S('Want a whole evening of this?', 'Hoćeš celo veče ovakvih zagonetki?')}</div>
+      <div class="h1" id="w2" style="font-size:92px;margin-top:26px">${P.kase}</div>
+      <div class="small" id="w3" style="margin-top:22px">${S('a heist mystery for 4–6 friends · 7 €', 'misterija pljačke za 4–6 drugara · 7 €')}</div>
+      <div class="cta" id="cta">${COMMENT}</div>
+      <div class="cta2" id="logo2" style="font:700 34px 'Special Elite';letter-spacing:8px;color:var(--gold2);margin-top:50px">VELVET ALIBI</div>
+    </section>`;
+    build = () => {
+      span('s1', 0, 7.2, .15); slam('tag', .1, '-3deg'); anim('paper', [{ opacity: 0, transform: 'translateY(60px) rotate(-1.2deg)' }, { opacity: 1, transform: 'rotate(-1.2deg)' }], .3, .45);
+      // ring around the quote block
+      const l2 = $('l2'), pr = $('paper').getBoundingClientRect(), r = l2.getBoundingClientRect();
+      const svg = $('ringsvg'), pad = 34, w = r.width + pad * 2, h = r.height + pad * 2;
+      Object.assign(svg.style, { left: (l2.offsetLeft - pad) + 'px', top: (l2.offsetTop - pad) + 'px', width: w + 'px', height: h + 'px' });
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const ring = $('ring');
+      ring.setAttribute('d', `M ${w * .12} ${h * .06} C ${w * .55} ${-h * .1}, ${w * 1.02} ${h * .02}, ${w * .99} ${h * .5} C ${w * .97} ${h * 1.02}, ${w * .4} ${h * 1.06}, ${w * .06} ${h * .9} C ${-w * .03} ${h * .7}, ${-w * .01} ${h * .2}, ${w * .2} ${h * .04}`);
+      const L = ring.getTotalLength(); ring.style.strokeDasharray = L;
+      anim(ring, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], 1.6, .7, 'ease-in-out');
+      slam('stampL', 2.3, '9deg');
+      pop('ans', 2.9, 'translateY(40px)', .5);
+      span('s3', 7.2, TOTAL, .25);
+      pop('w1', 7.3, 'translateY(20px)', .35); pop('w2', 7.55, 'translateY(30px)', .45); pop('w3', 7.9, 'translateY(16px)', .3); pop('cta', 8.3, 'scale(.6)', .4); pop('logo2', 8.7, 'translateY(10px)', .3);
+    };
+  }
+}
+
+window.TOTAL = TOTAL;
+document.fonts.ready.then(() => {
+  build();
+  $('bg').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }], { duration: ms(TOTAL), fill: 'both' });
+  const all = document.getAnimations(); all.forEach(a => a.pause());
+  window.seek = t => { const v = ms(t); for (const a of all) a.currentTime = v; };
+  window.seek(0);
+  window.READY = true;
+});
+</script>
+</body>
+</html>
